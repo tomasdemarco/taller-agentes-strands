@@ -1,0 +1,11 @@
+"""Configuración del servicio de autorizaciones."""
+
+VERSION = "1.4.0"
+
+# Cuotas que aceptamos en ventas con crédito.
+CUOTAS_PERMITIDAS = (1, 3, 6, 12)
+
+# Tiempo máximo de espera de la respuesta del emisor, en milisegundos.
+TIMEOUT_EMISOR_MS = 3000
+
+MONEDAS = ("ARS", "USD")
