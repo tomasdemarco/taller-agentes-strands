@@ -1,6 +1,6 @@
 # Servicio de autorizaciones: documento funcional
 
-Versión del documento: 1.4 · Responsable: Producto Adquirencia
+Versión del documento: 1.5 · Responsable: Producto Adquirencia
 
 ## Objetivo
 
@@ -29,7 +29,7 @@ Se aplican en este orden, antes de consultar al emisor. La primera que no se cum
 | R1 | La moneda es `ARS` o `USD` | `12` Transacción inválida |
 | R2 | El monto no supera $ 5.000.000 | `13` Monto inválido |
 | R3 | Las ventas con débito son en un pago | `12` Transacción inválida |
-| R4 | Las ventas con crédito se aceptan en 1, 3, 6 o 12 cuotas | `12` Transacción inválida |
+| R4 | Las ventas con crédito se aceptan desde 1 hasta el máximo de cuotas configurado, **inclusive**. Hoy el máximo es 12 | `12` Transacción inválida |
 
 ## Consulta al emisor
 
@@ -45,12 +45,18 @@ Si el pedido cumple las reglas, se consulta al emisor y se devuelve su respuesta
 
 El tiempo máximo de espera de la respuesta del emisor es configurable. Un valor más bajo libera antes la terminal, pero aumenta los rechazos `91` con emisores lentos.
 
+## Cambios
+
+- 1.5 (2026-11-12): R4 pasa de una lista fija (1, 3, 6, 12) a un rango con máximo configurable, para habilitar promociones en 2, 9 o 10 cuotas sin tocar código.
+
 ## Casos de ejemplo
 
 | Venta | Resultado esperado |
 |---|---|
 | Crédito, 1 pago, ARS | Se consulta al emisor |
-| Crédito, 12 cuotas, ARS | Se consulta al emisor |
+| Crédito, 9 cuotas, ARS | Se consulta al emisor |
+| Crédito, 12 cuotas, ARS (el máximo) | Se consulta al emisor |
+| Crédito, 13 cuotas | `12` |
 | Crédito, 18 cuotas | `12` |
 | Débito, 3 cuotas | `12` |
 | Moneda EUR | `12` |
