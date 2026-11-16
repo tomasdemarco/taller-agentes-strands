@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.4.1 (2026-11-16)
+
+- Timeout con el emisor: de 3000 a 2000 ms, para liberar antes las terminales cuando el emisor tarda.
+
 ## 1.4.0 (2026-10-20)
 
 - Primera versión del servicio de autorizaciones.
