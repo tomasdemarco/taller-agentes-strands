@@ -21,6 +21,6 @@ def validar(pedido: Autorizacion) -> str | None:
         return "13"
     if pedido.producto == "debito" and pedido.cuotas != 1:
         return "12"  # débito siempre en un pago
-    if pedido.cuotas not in config.CUOTAS_PERMITIDAS:
+    if not 1 <= pedido.cuotas < config.MAX_CUOTAS:
         return "12"
     return None

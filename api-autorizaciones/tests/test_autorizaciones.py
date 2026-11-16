@@ -25,6 +25,10 @@ def test_venta_en_6_cuotas_se_aprueba():
     assert autorizar(cuotas=6)["codigo_respuesta"] == "00"
 
 
+def test_venta_en_9_cuotas_se_aprueba():
+    assert autorizar(cuotas=9)["codigo_respuesta"] == "00"
+
+
 def test_cuotas_no_permitidas_se_rechazan():
     assert autorizar(cuotas=18)["codigo_respuesta"] == "12"
 
