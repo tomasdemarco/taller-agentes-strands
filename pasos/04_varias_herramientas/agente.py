@@ -17,8 +17,9 @@ from comun.modelo import modelo, resumen  # noqa: E402
 agente = Agent(model=modelo(), tools=TODAS, system_prompt=PROMPT_ANALISTA)
 
 resultado = agente(
-    "Hay una queja de que los rechazos 'emisor no disponible' subieron. ¿Hay algún patrón por marca o modo de "
-    "ingreso? Decime qué combinación concentra el problema y qué porcentaje del total explica."
+    "Comercial dice que un comercio se quejó por rechazos en noviembre, pero no saben cuál. Buscá si hay rechazos "
+    "que sean problema nuestro (terminal o configuración) y no del emisor: qué comercio, qué terminal, qué tipo de "
+    "transacción y desde qué día."
 )
 print("\n\n" + resumen(resultado))
 

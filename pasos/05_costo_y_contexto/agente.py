@@ -20,10 +20,10 @@ from comun.herramientas import PROMPT_ANALISTA, TODAS  # noqa: E402
 from comun.modelo import costo, modelo, uso_total  # noqa: E402
 
 PREGUNTAS = [
-    "Para cada marca decime la tasa de aprobación y el código de rechazo más frecuente.",
-    "¿Y por modo de ingreso? ¿Cuál está peor?",
-    "Cruzá las dos cosas: ¿qué combinación de marca y modo concentra los rechazos 91? Verificalo con un filtro.",
-    "Resumí todo en tres viñetas para un gerente.",
+    "Para cada comercio decime la tasa de aprobación y el código de rechazo más frecuente.",
+    "¿Cuáles de esos rechazos son problema nuestro (terminal) y no del emisor?",
+    "Para ese problema: ¿qué terminal, qué modo de ingreso y desde qué día? Verificalo con filtros.",
+    "Resumí todo en tres viñetas para el gerente de operaciones.",
 ]
 LIMITES = {"turns": 12, "total_tokens": 150_000}  # si se pasa, corta y lo dice en stop_reason
 
@@ -34,11 +34,12 @@ def conversacion(titulo: str, cache: bool, **opciones) -> None:
     total = 0.0
     print(f"\n{titulo}")
     for i, pregunta in enumerate(PREGUNTAS, 1):
-        uso = uso_total(agente(pregunta, limits=LIMITES))
+        r = agente(pregunta, limits=LIMITES)
+        uso = uso_total(r)
         total += costo(uso)
         print(f"  pregunta {i}: entrada {uso.get('inputTokens', 0):>6,} · caché leída "
               f"{uso.get('cacheReadInputTokens', 0):>6,} · salida {uso.get('outputTokens', 0):>5,} "
-              f"· US$ {costo(uso):.4f}")
+              f"· US$ {costo(uso):.4f} · {str(r).strip()[:60]!r}")
     print(f"  total US$ {total:.4f} · mensajes en memoria: {len(agente.messages)}")
 
 

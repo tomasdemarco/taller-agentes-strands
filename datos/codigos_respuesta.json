@@ -4,5 +4,6 @@
   "14": "Número de tarjeta inválido",
   "51": "Fondos insuficientes",
   "54": "Tarjeta vencida",
+  "58": "Transacción no permitida a la terminal (suele indicar configuración o software de la terminal)",
   "91": "Emisor no disponible (no respondió a tiempo)"
 }

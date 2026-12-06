@@ -17,11 +17,11 @@ from comun.herramientas import PROMPT_ANALISTA, TODAS  # noqa: E402
 from comun.modelo import modelo, resumen  # noqa: E402
 
 PROMPT_REVISOR = (
-    "Sos un revisor exigente de análisis de pagos. Recibís un informe y marcás: afirmaciones sin un número que las "
+    "Sos un revisor exigente de análisis de operaciones de un adquirente. Recibís un informe y marcás: afirmaciones sin un número que las "
     "respalde, porcentajes mal calculados y conclusiones que no se siguen de los datos. Si está bien, decilo en una "
     "línea. Respondés en español rioplatense, en viñetas cortas."
 )
-PREGUNTA = "¿Qué comercio tiene la peor tasa de aprobación y por qué?"
+PREGUNTA = "¿Qué comercio tiene la peor tasa de aprobación, por qué, y es un problema nuestro o del emisor?"
 
 print("=== A. En cadena ===\n")
 analista = Agent(name="analista", model=modelo(), tools=TODAS, system_prompt=PROMPT_ANALISTA)

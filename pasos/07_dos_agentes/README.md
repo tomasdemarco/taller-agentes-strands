@@ -12,19 +12,20 @@ python pasos/07_dos_agentes/agente.py
 Qué mirar:
 - En B, el costo incluye al revisor: `comun.modelo.resumen()` suma el uso de toda la corrida (`result.invocation_context.usage`), no solo el del agente principal.
 - A es más predecible y más fácil de depurar. B es más flexible, pero el analista puede saltearse al revisor.
-- Un revisor sin herramientas no puede comprobar números, solo coherencia. Si querés que verifique datos, dale herramientas de solo lectura.
+- En las pruebas, el analista dijo que Estación Ruta 8 tenía la peor tasa (16,6% de rechazo). Es falso: Café del Puerto rechaza el 22,2%. Estación Ruta 8 es la que más rechazos tiene en cantidad, porque es la que más vende. El revisor no lo detectó porque no tiene herramientas: solo puede revisar coherencia, no comprobar números.
 
 ## Ejercicio
 
-Hacé que en la versión A, si el revisor marca problemas, el analista reciba la revisión y corrija su informe. Una sola vuelta de corrección, para no entrar en un bucle.
+Dale al revisor `contar_transacciones` y `resumen_comercio` (solo lectura) y volvé a correr. ¿Detecta el error?
 
 <details><summary>Solución</summary>
 
 ```python
-if "está bien" not in str(revision).lower():
-    corregido = analista(f"Un revisor marcó esto sobre tu informe. Corregí lo que corresponda:\n{revision}")
-    print(resumen(corregido))
+from comun.herramientas import contar_transacciones, resumen_comercio
+
+revisor = Agent(name="revisor", model=modelo(), tools=[contar_transacciones, resumen_comercio],
+                system_prompt=PROMPT_REVISOR + " Verificá cada número con las herramientas.")
 ```
 
-Como `analista` conserva su conversación, sabe de qué informe le hablan. Comparar texto para decidir es frágil: mejor que el revisor devuelva salida estructurada (paso 3), por ejemplo `aprobado: bool` y `problemas: list[str]`.
+Normalmente sí, a cambio de más tokens. Un revisor que puede comprobar vale más que uno que solo lee, pero sigue siendo un modelo: para los números que importan, la validación por código del paso 6 es más segura.
 </details>

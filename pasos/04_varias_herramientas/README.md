@@ -5,40 +5,38 @@ Con varias herramientas el agente arma su propio plan: qué contar, cómo agrupa
 | Herramienta | Para qué |
 |---|---|
 | `buscar_transacciones` | total y ejemplos con filtros |
-| `contar_transacciones` | conteos agrupados por un campo (la mejor para buscar patrones) |
+| `contar_transacciones` | conteos agrupados por comercio, terminal, día, código, etc. (la mejor para buscar patrones) |
 | `describir_codigo` | qué significa un código de respuesta |
-| `resumen_comercio` | tasa de aprobación y rechazos de un comercio |
+| `resumen_comercio` | tasa de aprobación, rechazos por terminal y liquidación del mes (bruto, arancel y neto) |
 
 ```powershell
 python pasos/04_varias_herramientas/agente.py
 ```
 
+El caso: Comercial dice que un comercio se quejó por rechazos, pero no sabe cuál. Hay que encontrar si hay rechazos que sean problema nuestro y no del emisor.
+
 Qué mirar:
 - El orden de herramientas que eligió. Cambia de una corrida a otra.
-- Los números de la respuesta. En las pruebas, el agente cruzó "rechazos 91 por marca" y "rechazos 91 por modo" por separado y **dedujo** que Cabal + QR eran 12, sin filtrar por las dos cosas a la vez. El dato real es 11 de 25. El agente suena seguro aunque haya inferido el número.
+- En las pruebas fue de lo general a lo particular: rechazos por comercio, por código, el 58 por comercio, por terminal y por modo. En 6 llamados encontró la terminal C003-T2 con contactless.
+- Pero no respondió "desde qué día", que estaba en la pregunta, y ofreció buscarlo después. Los agentes a veces cortan antes de cubrir todo el pedido.
 
 ## Ejercicio
 
-Hacé que el agente verifique el cruce en vez de deducirlo. Hay dos caminos: mejorar el prompt, o agregar a `contar_transacciones` un segundo campo de agrupación. ¿Cuál es más confiable?
+Hacé que el agente responda siempre todas las partes de la pregunta. Probá dos caminos: mejorar el prompt de sistema, o pedir la respuesta con salida estructurada (paso 3) con un campo `desde`. ¿Cuál es más confiable?
 
 <details><summary>Solución</summary>
 
-El prompt ayuda ("verificá cada combinación con un filtro antes de afirmarla"), pero el modelo puede ignorarlo. Es más confiable que la herramienta dé el dato directamente:
+El prompt ayuda ("antes de responder, verificá que cubriste cada parte de la pregunta"), pero el modelo puede ignorarlo. La salida estructurada es más confiable: si el esquema tiene un campo obligatorio, el agente tiene que completarlo.
 
 ```python
-@tool
-def contar_cruzado(campo_a: str, campo_b: str, codigo_respuesta: str = "") -> str:
-    """Cuenta transacciones agrupadas por dos campos a la vez (por ejemplo marca y modo_ingreso).
+class Diagnostico(BaseModel):
+    comercio: str
+    terminal: str
+    modo_ingreso: str
+    desde: str = Field(description="Primer día con el problema, AAAA-MM-DD. Verificalo agrupando por dia.")
 
-    Args:
-        campo_a: primer campo de agrupación.
-        campo_b: segundo campo de agrupación.
-        codigo_respuesta: filtro opcional.
-    """
-    filas = datos.filtrar(codigo_respuesta=codigo_respuesta)
-    conteo = collections.Counter(f"{t[campo_a]} + {t[campo_b]}" for t in filas)
-    return json.dumps({"total": len(filas), "conteo": dict(conteo.most_common(10))}, ensure_ascii=False)
+resultado = agente(pregunta, structured_output_model=Diagnostico)
 ```
 
-La regla general: si un número importa, que lo calcule el código, no el modelo.
+La respuesta correcta es 2026-11-16. Regla general: si un dato importa, pedilo en el esquema y que lo calcule una herramienta, no el modelo.
 </details>

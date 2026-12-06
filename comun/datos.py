@@ -10,13 +10,17 @@ import pathlib
 RAIZ = pathlib.Path(__file__).resolve().parent.parent
 CSV = RAIZ / "datos" / "transacciones.csv"
 CODIGOS = json.loads((RAIZ / "datos" / "codigos_respuesta.json").read_text(encoding="utf-8"))
-CAMPOS = ("marca", "producto", "modo_ingreso", "rubro", "comercio", "codigo_respuesta", "aprobada", "cuotas")
+CAMPOS = ("marca", "producto", "modo_ingreso", "rubro", "comercio", "terminal", "dia", "codigo_respuesta", "aprobada",
+          "cuotas")
+# Arancel ficticio que el adquirente le cobra al comercio sobre cada venta aprobada.
+ARANCEL = {"credito": 0.018, "debito": 0.008}
 
 
 @functools.lru_cache(maxsize=1)
 def transacciones() -> tuple[dict, ...]:
     with CSV.open(encoding="utf-8") as f:
-        return tuple({**r, "monto": float(r["monto"]), "cuotas": int(r["cuotas"])} for r in csv.DictReader(f))
+        return tuple({**r, "monto": float(r["monto"]), "cuotas": int(r["cuotas"]), "dia": r["fecha"][:10]}
+                     for r in csv.DictReader(f))
 
 
 def filtrar(**filtros) -> list[dict]:

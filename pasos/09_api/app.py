@@ -16,7 +16,7 @@ from strands import Agent  # noqa: E402
 from comun.herramientas import PROMPT_ANALISTA, TODAS  # noqa: E402
 from comun.modelo import costo, modelo  # noqa: E402
 
-app = FastAPI(title="Analista de pagos")
+app = FastAPI(title="Analista de adquirencia")
 AQUI = pathlib.Path(__file__).parent
 
 

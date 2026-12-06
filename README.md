@@ -1,6 +1,6 @@
 # Taller: agentes con Strands y Bedrock
 
-Paso a paso para construir un agente, desde una pregunta suelta hasta un agente con herramientas, aprobación humana, varios agentes, harness y una API. El caso de uso es un analista de pagos con tarjeta que investiga 500 transacciones ficticias.
+Paso a paso para construir un agente, desde una pregunta suelta hasta un agente con herramientas, aprobación humana, varios agentes, harness y una API. El caso de uso es un analista de operaciones de un adquirente que investiga 600 transacciones ficticias de sus comercios: rechazos, terminales y liquidaciones.
 
 Todo corre en tu máquina. Lo único que se usa de la nube es el modelo (Claude Haiku 4.5 en Amazon Bedrock). Correr los 10 pasos cuesta menos de US$ 0,30.
 

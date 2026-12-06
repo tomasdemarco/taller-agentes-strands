@@ -7,6 +7,7 @@ Uso: python pasos/06_humano_en_el_medio/agente.py
 import json
 import pathlib
 import sys
+from typing import Literal
 
 RAIZ = pathlib.Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(RAIZ))
@@ -18,36 +19,38 @@ from comun.herramientas import PROMPT_ANALISTA, TODAS  # noqa: E402
 from comun.modelo import modelo, resumen  # noqa: E402
 
 
-class ReglaAlerta(BaseModel):
-    """Regla para alertar cuando se repite un patrón de rechazos."""
-    nombre: str
-    marca: str = Field(description="Marca a vigilar, o * para todas")
-    modo_ingreso: str = Field(description="Modo de ingreso a vigilar, o * para todos")
-    codigo_respuesta: str
-    umbral_por_hora: int = Field(description="Cantidad de rechazos por hora que dispara la alerta")
-    justificacion: str = Field(description="Qué datos respaldan la regla")
+class Ticket(BaseModel):
+    """Ticket para el equipo de soporte de terminales."""
+    comercio: str
+    terminal: str = Field(description="Id de la terminal, por ejemplo C001-T1")
+    problema: str = Field(description="Qué falla, en una línea")
+    desde: str = Field(description="Primer día con el problema, AAAA-MM-DD")
+    rechazos: int = Field(description="Cantidad de transacciones rechazadas por este problema")
+    accion: str = Field(description="Qué tiene que hacer soporte")
+    prioridad: Literal["baja", "media", "alta"]
+    justificacion: str = Field(description="Qué datos respaldan el ticket")
 
 
 agente = Agent(model=modelo(), tools=TODAS, system_prompt=PROMPT_ANALISTA)
-pedido = "Proponé una regla de alerta para el patrón de rechazos más preocupante que encuentres."
+pedido = "Si hay alguna terminal con rechazos anormales, prepará un ticket para soporte de terminales."
 
 while True:
-    resultado = agente(pedido, structured_output_model=ReglaAlerta)
-    regla: ReglaAlerta = resultado.structured_output
-    print("\n\nPropuesta:\n" + regla.model_dump_json(indent=2) + "\n" + resumen(resultado))
+    resultado = agente(pedido, structured_output_model=Ticket)
+    ticket: Ticket = resultado.structured_output
+    print("\n\nPropuesta:\n" + ticket.model_dump_json(indent=2) + "\n" + resumen(resultado))
 
     opcion = input("\n[a]probar, [c]orregir, [o]mitir: ").strip(" \ufeff").lower()
     if opcion.startswith("a"):
-        salida = RAIZ / "salida" / "reglas.json"
+        salida = RAIZ / "salida" / "tickets.json"
         salida.parent.mkdir(exist_ok=True)
-        reglas = json.loads(salida.read_text(encoding="utf-8")) if salida.exists() else []
-        reglas.append(regla.model_dump())
-        salida.write_text(json.dumps(reglas, ensure_ascii=False, indent=2), encoding="utf-8")
-        print(f"Guardada en {salida.relative_to(RAIZ)} ({len(reglas)} reglas).")
+        tickets = json.loads(salida.read_text(encoding="utf-8")) if salida.exists() else []
+        tickets.append(ticket.model_dump())
+        salida.write_text(json.dumps(tickets, ensure_ascii=False, indent=2), encoding="utf-8")
+        print(f"Guardado en {salida.relative_to(RAIZ)} ({len(tickets)} tickets).")
         break
     if opcion.startswith("c"):
         # La corrección vuelve al MISMO agente: conserva la conversación y ajusta la propuesta.
-        pedido = "Corregí la regla con esta indicación: " + input("¿Qué cambiarías? ")
+        pedido = "Corregí el ticket con esta indicación: " + input("¿Qué cambiarías? ")
         continue
-    print("Omitida, no se guardó nada.")
+    print("Omitido, no se guardó nada.")
     break

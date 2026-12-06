@@ -9,7 +9,7 @@ python pasos/01_primer_agente/agente.py
 Qué mirar:
 - `Agent(model=..., system_prompt=...)`: el prompt de sistema define el rol y el tono.
 - Llamar `agente("...")` imprime la respuesta mientras se genera y devuelve un `AgentResult`.
-- La última línea muestra vueltas, tokens y costo. Una pregunta así cuesta menos de un décimo de centavo de dólar.
+- La última línea muestra vueltas, tokens y costo. Una pregunta así cuesta alrededor de un décimo de centavo de dólar.
 
 ## Ejercicio
 

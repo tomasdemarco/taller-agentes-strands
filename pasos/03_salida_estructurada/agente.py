@@ -1,6 +1,6 @@
 """Paso 3: salida estructurada. En vez de texto libre, el agente devuelve un objeto pydantic validado.
 
-Así el resultado lo puede usar código normal (guardar, comparar, mostrar en una tabla) sin parsear texto.
+Así el resultado lo puede usar código normal (guardar, comparar, abrir un ticket) sin parsear texto.
 
 Uso: python pasos/03_salida_estructurada/agente.py
 """
@@ -13,25 +13,27 @@ sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[2]))
 from pydantic import BaseModel, Field  # noqa: E402
 from strands import Agent  # noqa: E402
 
-from comun.herramientas import PROMPT_ANALISTA, buscar_transacciones  # noqa: E402
+from comun.herramientas import PROMPT_ANALISTA, buscar_transacciones, contar_transacciones  # noqa: E402
 from comun.modelo import modelo, resumen  # noqa: E402
 
 
 class Hallazgo(BaseModel):
-    """Un hallazgo sobre las transacciones, con la evidencia que lo respalda."""
+    """Un hallazgo sobre un comercio, con la evidencia que lo respalda."""
     titulo: str = Field(description="Una línea, qué se encontró")
-    marca: str
-    total_rechazos: int = Field(description="Cantidad de transacciones rechazadas que respaldan el hallazgo")
-    codigo_mas_frecuente: str = Field(description="Código de respuesta más frecuente entre los rechazos")
+    comercio: str
+    terminal: str = Field(description="Terminal más afectada, o 'todas' si no hay una en particular")
+    total_rechazos: int = Field(description="Rechazos que respaldan el hallazgo")
+    codigo_mas_frecuente: str = Field(description="Código de respuesta más frecuente entre esos rechazos")
+    origen: Literal["emisor", "terminal", "comercio", "no se sabe"] = Field(
+        description="Dónde está el problema: el emisor de la tarjeta, la terminal o el comercio")
     severidad: Literal["baja", "media", "alta"]
-    recomendacion: str
+    accion: str = Field(description="Qué hacemos como adquirente")
 
 
-agente = Agent(model=modelo(), tools=[buscar_transacciones], system_prompt=PROMPT_ANALISTA)
+agente = Agent(model=modelo(), tools=[buscar_transacciones, contar_transacciones], system_prompt=PROMPT_ANALISTA)
 
 resultado = agente(
-    "Analizá los rechazos de Cabal: buscá cuántas hay con cada código de respuesta (91, 51, 05, 14, 54) "
-    "y armá un hallazgo.",
+    "Analizá los rechazos de Estación Ruta 8: por terminal y por código de respuesta. Armá un hallazgo.",
     structured_output_model=Hallazgo,
 )
 
@@ -41,5 +43,5 @@ print(hallazgo.model_dump_json(indent=2))
 print(resumen(resultado))
 
 # El objeto ya está validado: si el modelo devuelve algo que no cumple el esquema, Strands le pide que lo corrija.
-if hallazgo.severidad == "alta":
-    print("→ esto iría a una alerta")
+if hallazgo.origen == "terminal" and hallazgo.severidad == "alta":
+    print(f"→ esto abriría un ticket a soporte de terminales para {hallazgo.terminal}")

@@ -14,12 +14,14 @@ Y apagamos shell, web, archivos, memoria, sesión y skills. Cada herramienta pre
 
 ## Resultado de prueba
 
+El pedido: diagnóstico de los 4 comercios con más transacciones.
+
 | | Vueltas | Tokens | Costo |
 |---|---|---|---|
-| Agent común | 4 | 10.132 | US$ 0,016 |
-| Harness, 4 subagentes (uno por marca) | 6 | 56.289 | US$ 0,060 |
+| Agent común | 3 | 8.656 | US$ 0,015 |
+| Harness, 4 subagentes (uno por comercio) | 4 | 56.890 | US$ 0,076 |
 
-En este problema el harness sale casi 4 veces más caro: los datos son chicos y cada subagente paga su propio prompt y sus herramientas. Los subagentes convienen cuando cada sub-investigación lee mucho (por ejemplo, recorrer archivos de un repositorio grande) y al padre le alcanza la conclusión. En un caso real así, un plan de desarrollo que lee código bajó de US$ 1,66 a 1,05 con este mismo armado.
+En este problema el harness sale 5 veces más caro: los datos son chicos y cada subagente paga su propio prompt y sus herramientas. Los subagentes convienen cuando cada sub-investigación lee mucho (por ejemplo, recorrer archivos de un repositorio grande) y al padre le alcanza la conclusión. En un caso real así, un plan de desarrollo que lee código bajó de US$ 1,66 a 1,05 con este mismo armado.
 
 Regla: medí antes de prender. El paso 5 te da cómo.
 

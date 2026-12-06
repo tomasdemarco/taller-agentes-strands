@@ -22,9 +22,9 @@ from strands_harness import create_harness  # noqa: E402
 from comun.herramientas import PROMPT_ANALISTA, TODAS  # noqa: E402
 from comun.modelo import modelo, resumen  # noqa: E402
 
-PREGUNTA = ("Hacé un diagnóstico completo: para cada marca, la tasa de aprobación, el código de rechazo dominante y "
-            "si se concentra en algún modo de ingreso. Cerrá con las dos acciones más urgentes.")
-PISTA = (" Para analizar cada marca en detalle, delegá en un subagente con una pregunta concreta y pedile que "
+PREGUNTA = ("Hacé un diagnóstico de los 4 comercios con más transacciones: tasa de aprobación, código de "
+            "rechazo dominante y si alguna terminal anda peor que las otras. Cerrá con las dos acciones más urgentes.")
+PISTA = (" Para analizar cada comercio en detalle, delegá en un subagente con una pregunta concreta y pedile que "
          "devuelva solo los números y la conclusión.")
 
 print("=== Agent común ===")

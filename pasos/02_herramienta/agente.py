@@ -17,28 +17,29 @@ from comun.modelo import modelo, resumen  # noqa: E402
 
 
 @tool
-def buscar_transacciones(marca: str = "", modo_ingreso: str = "", codigo_respuesta: str = "", limite: int = 20) -> str:
-    """Busca transacciones de pago. Los filtros vacíos no filtran.
+def buscar_transacciones(comercio: str = "", modo_ingreso: str = "", codigo_respuesta: str = "", limite: int = 20) -> str:
+    """Busca transacciones de los comercios que procesamos. Los filtros vacíos no filtran.
 
     Args:
-        marca: visa, mastercard, amex o cabal.
-        modo_ingreso: chip, contactless, ecommerce, qr o manual.
+        comercio: nombre exacto, por ejemplo "Supermercado La Esquina", "Estación Ruta 8", "Café del Puerto".
+        modo_ingreso: chip, contactless, qr, ecommerce o manual.
         codigo_respuesta: "00" aprobada, "05" no honrar, "14" tarjeta inválida, "51" fondos insuficientes,
-            "54" vencida, "91" emisor no disponible.
+            "54" vencida, "58" no permitida a la terminal, "91" emisor no disponible.
         limite: cuántas transacciones devolver como ejemplo (máximo 50).
     """
-    filas = datos.filtrar(marca=marca, modo_ingreso=modo_ingreso, codigo_respuesta=codigo_respuesta)
+    filas = datos.filtrar(comercio=comercio, modo_ingreso=modo_ingreso, codigo_respuesta=codigo_respuesta)
     return json.dumps({"total": len(filas), "ejemplos": filas[:max(1, min(limite, 50))]}, ensure_ascii=False)
 
 
 agente = Agent(
     model=modelo(),
     tools=[buscar_transacciones],
-    system_prompt="Sos un analista de pagos con tarjeta. Usá las herramientas para responder con datos. "
+    system_prompt="Sos un analista de operaciones de un adquirente. Usá las herramientas para responder con datos. "
                   "Respondés en español rioplatense, en pocas líneas.",
 )
 
-resultado = agente("¿Cuántas transacciones de Mastercard se rechazaron por fondos insuficientes? Dame 3 ejemplos.")
+resultado = agente("Estación Ruta 8 dice que le rechazan pagos con código 58. ¿Cuántos hubo? Dame 3 ejemplos con "
+                   "fecha, terminal y modo de ingreso.")
 print("\n\n" + resumen(resultado))
 
 # Para ver qué herramientas llamó y con qué argumentos:
