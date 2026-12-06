@@ -2,15 +2,19 @@
 
 Uso (con app.py corriendo en otra terminal):
   python pasos/10_agentcore/cliente.py "¿Hay alguna terminal con un problema técnico?"
+  python pasos/10_agentcore/cliente.py "¿Cómo viene la aprobación?" "Estación Ruta 8"   # comercio opcional
 """
 import json
 import sys
 import urllib.request
 
 pregunta = sys.argv[1] if len(sys.argv) > 1 else "¿Hay alguna terminal con un problema técnico?"
+cuerpo = {"pregunta": pregunta}
+if len(sys.argv) > 2:
+    cuerpo["comercio"] = sys.argv[2]  # campo opcional: el servidor decide qué hace con él
 pedido = urllib.request.Request(
     "http://127.0.0.1:8080/invocations",
-    data=json.dumps({"pregunta": pregunta}).encode("utf-8"),
+    data=json.dumps(cuerpo).encode("utf-8"),
     headers={"Content-Type": "application/json"},
 )
 with urllib.request.urlopen(pedido, timeout=300) as respuesta:
