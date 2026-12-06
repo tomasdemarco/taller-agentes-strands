@@ -69,7 +69,8 @@ def resumen_comercio(comercio: str) -> str:
     """
     filas = datos.filtrar(comercio=comercio)
     if not filas:
-        return _json({"error": "comercio no encontrado", "comercios": sorted({t["comercio"] for t in datos.transacciones()})})
+        comercios = sorted({t["comercio"] for t in datos.transacciones()})
+        return _json({"error": "comercio no encontrado", "comercios": comercios})
     aprobadas = [t for t in filas if t["aprobada"] == "si"]
     return _json({
         "comercio": comercio, "rubro": filas[0]["rubro"], "cantidad": len(filas),

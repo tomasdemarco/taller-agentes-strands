@@ -37,7 +37,8 @@ def conversacion(titulo: str, cache: bool, **opciones) -> None:
         uso = uso_total(agente(pregunta, limits=LIMITES))
         total += costo(uso)
         print(f"  pregunta {i}: entrada {uso.get('inputTokens', 0):>6,} · caché leída "
-              f"{uso.get('cacheReadInputTokens', 0):>6,} · salida {uso.get('outputTokens', 0):>5,} · US$ {costo(uso):.4f}")
+              f"{uso.get('cacheReadInputTokens', 0):>6,} · salida {uso.get('outputTokens', 0):>5,} "
+              f"· US$ {costo(uso):.4f}")
     print(f"  total US$ {total:.4f} · mensajes en memoria: {len(agente.messages)}")
 
 

@@ -26,7 +26,8 @@ if a.accion == "crear":
     print("\nPasale esto a los participantes (por un canal privado):\n")
     print(f'$env:AWS_BEARER_TOKEN_BEDROCK = "{c["ServiceCredentialSecret"]}"')
 else:
-    for c in iam.list_service_specific_credentials(UserName=a.usuario, ServiceName=SERVICIO)["ServiceSpecificCredentials"]:
+    keys = iam.list_service_specific_credentials(UserName=a.usuario, ServiceName=SERVICIO)
+    for c in keys["ServiceSpecificCredentials"]:
         iam.delete_service_specific_credential(UserName=a.usuario,
                                                ServiceSpecificCredentialId=c["ServiceSpecificCredentialId"])
         print("Key borrada:", c["ServiceSpecificCredentialId"])
