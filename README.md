@@ -13,8 +13,8 @@ Todo corre en tu máquina. Lo único que se usa de la nube es el modelo (Claude 
 ## Preparación
 
 ```powershell
-git clone <url-de-este-repo> strands-workshop
-cd strands-workshop
+git clone https://github.com/tomasdemarco/taller-agentes-strands
+cd taller-agentes-strands
 python -m venv .venv
 .venv\Scripts\Activate.ps1          # en Linux o Mac: source .venv/bin/activate
 pip install -r requirements.txt
