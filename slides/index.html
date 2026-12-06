@@ -123,6 +123,9 @@
     <div class="sol"><span class="tipo strands">Strands</span>
       <div class="cab"><span class="nombre">strands-harness</span></div>
       <p><b>El agente con accesorios.</b> Trae piezas listas para tareas largas.</p></div>
+    <div class="sol"><span class="tipo aws">AWS</span>
+      <div class="cab"><img src="img/agentcore.svg" alt=""><span class="nombre">Bedrock AgentCore</span></div>
+      <p><b>Dónde corre.</b> Ejecuta el agente en AWS sin servidores propios y cobra solo mientras trabaja.</p></div>
   </div>
 </section>
 
@@ -392,10 +395,11 @@ r.structured_output.prioridad   # "alta"</pre>
       <p class="como">Se pone detrás de cualquier API web, por ejemplo FastAPI.</p></div>
     <div class="sol"><span class="tipo aws">AWS</span>
       <div class="cab"><img src="img/agentcore.svg" alt=""><span class="nombre">Amazon Bedrock AgentCore</span></div>
-      <p>Un servicio para correr agentes en producción sin administrar servidores.</p>
-      <p class="como">Incluye memoria entre sesiones, identidad de usuarios, acceso a tools y monitoreo.</p></div>
+      <p>Un servicio para correr agentes en producción sin administrar servidores. Cada sesión corre en su propia microVM.</p>
+      <p class="como">Cobra la CPU solo mientras el agente procesa: la espera de la respuesta del modelo no se paga. Con Fargate o EC2 se paga todo el tiempo que la máquina está prendida.</p>
+      <p class="como">El agente tiene que ser un servidor con <code>POST /invocations</code> y <code>GET /ping</code>. <code>BedrockAgentCoreApp</code> lo arma, y corre igual en tu máquina.</p></div>
   </div>
-  <p class="pie"><b>Taller</b> · paso 9</p>
+  <p class="pie"><b>Taller</b> · pasos 9 y 10</p>
 </section>
 
 <!-- ============ Taller ============ -->
@@ -419,6 +423,7 @@ r.structured_output.prioridad   # "alta"</pre>
       <tr><td>7</td><td>Un agente revisor</td></tr>
       <tr><td>8</td><td>Harness con subagentes</td></tr>
       <tr><td>9</td><td>API con streaming</td></tr>
+      <tr><td>10</td><td>Servidor de AgentCore, corriendo local</td></tr>
     </table>
   </div>
 </section>
@@ -426,21 +431,24 @@ r.structured_output.prioridad   # "alta"</pre>
 <section>
   <h2>Manos a la obra</h2>
   <div class="dos">
+    <div class="sol"><span class="tipo practica">Opción A · sin instalar nada</span>
+      <div class="cab"><span class="nombre">GitHub Codespaces</span></div>
+      <p>VS Code en el navegador con todo instalado. Usa las horas gratis de tu cuenta de GitHub.</p>
+      <p class="como">En el repo: <b>Code → Codespaces → Create codespace on main</b>.</p>
+<pre>export AWS_BEARER_TOKEN_BEDROCK="..."
+python pasos/00_entorno/verificar.py</pre></div>
+    <div class="sol"><span class="tipo practica">Opción B · en tu máquina</span>
+      <div class="cab"><span class="nombre">Python 3.11+ y Git</span></div>
+      <p class="como">Se instalan sin permisos de administrador ("Install for current user only").</p>
 <pre>git clone https://github.com/tomasdemarco/taller-agentes-strands
 cd taller-agentes-strands
 python -m venv .venv
 .venv\Scripts\Activate.ps1
 pip install -r requirements.txt
-
 $env:AWS_BEARER_TOKEN_BEDROCK = "..."
-python pasos/00_entorno/verificar.py</pre>
-    <div class="sol">
-      <h3>Para tener en cuenta</h3>
-      <ul><li>Cada paso tiene un README con un ejercicio y la solución plegada.</li>
-          <li>Los 10 pasos cuestan menos de US$ 0,30 por persona.</li>
-          <li>Todo corre en tu máquina: solo el modelo está en AWS.</li></ul>
-    </div>
+python pasos/00_entorno/verificar.py</pre></div>
   </div>
+  <p class="nota">Cada paso tiene un README con un ejercicio y la solución plegada. Los 11 pasos cuestan menos de US$ 0,30 por persona. Solo el modelo está en AWS.</p>
 </section>
 
 <div id="barra"></div>
