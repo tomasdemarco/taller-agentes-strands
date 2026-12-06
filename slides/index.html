@@ -9,9 +9,8 @@
 <style>
   :root {
     --background: #1a1a1a; --foreground: #e6e6e6; --card: #252525; --muted: #303030; --muted-foreground: #999999;
-    --accent: #353535; --border: #3d3d3d; --primary: #0de6b4; --secondary: #cc27b0; --header: #1f263d;
-    --warning: #fbbf24; --destructive: #f85149; --radius: 0.625rem;
-    --shadow-md: 0px 4px 6px rgba(0, 0, 0, 0.3);
+    --border: #3d3d3d; --primary: #0de6b4; --secondary: #cc27b0; --aws: #fbbf24; --practica: #60a5fa;
+    --radius: 0.625rem; --shadow-md: 0px 4px 6px rgba(0, 0, 0, 0.3);
   }
   * { box-sizing: border-box; }
   html, body { margin: 0; height: 100%; background: var(--background); color: var(--foreground);
@@ -22,52 +21,73 @@
   section { display: none; min-height: 100vh; padding: 5vh 7vw 9vh; flex-direction: column; justify-content: center; }
   section.activa { display: flex; }
   h1 { font-size: 3rem; line-height: 1.15; margin: 0 0 .5em; font-weight: 700; }
-  h2 { font-size: 2.1rem; margin: 0 0 .7em; font-weight: 600; }
+  h2 { font-size: 2.1rem; margin: 0 0 .5em; font-weight: 600; }
   h3 { font-size: .8rem; text-transform: uppercase; letter-spacing: .08em; color: var(--muted-foreground);
        margin: 0 0 .7em; font-weight: 500; }
-  p, li { font-size: 1.25rem; line-height: 1.55; }
+  p, li { font-size: 1.2rem; line-height: 1.55; }
   ul { margin: 0; padding-left: 1.2em; }
   li { margin-bottom: .3em; }
   .tenue { color: var(--muted-foreground); }
   .marca { color: var(--primary); }
   code, pre { font-family: "Geist Mono", ui-monospace, monospace; }
-  code { background: var(--muted); padding: .1em .35em; border-radius: 4px; font-size: .9em; }
-  pre { background: var(--card); border: 1px solid var(--border); padding: 1em 1.3em; border-radius: var(--radius);
-        font-size: 1rem; line-height: 1.5; overflow: auto; margin: 0; }
-  .card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius);
-          padding: 1.2em 1.4em; box-shadow: var(--shadow-md); }
-  .card.resuelve { border-top: 3px solid var(--primary); }
-  .card.implica { border-top: 3px solid var(--warning); }
-  .card p, .card li { font-size: 1.1rem; }
-  .par { display: grid; grid-template-columns: 1fr 1.35fr; gap: 1.2rem; align-items: stretch; }
+  code { background: var(--muted); padding: .1em .35em; border-radius: 4px; font-size: .88em; }
+  pre { background: var(--card); border: 1px solid var(--border); padding: .9em 1.2em; border-radius: var(--radius);
+        font-size: .95rem; line-height: 1.5; overflow: auto; margin: 0; }
+  .abajo { margin-top: 1.3rem; }
   .dos { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; align-items: start; }
-  .abajo { margin-top: 1.4rem; }
-  .servicio { display: flex; align-items: center; gap: .7rem; margin: 0 0 .6em; }
-  .servicio img { width: 40px; height: 40px; border-radius: 6px; }
-  .servicio b { font-size: 1.15rem; }
-  .servicios { display: flex; gap: 1.4rem; flex-wrap: wrap; margin-bottom: .4em; }
+
+  /* El problema de cada pieza: una frase */
+  .problema { font-size: 1.35rem; line-height: 1.5; margin: 0 0 1.4rem; padding-left: 1rem;
+              border-left: 3px solid var(--secondary); max-width: 62rem; }
+  .problema b { color: var(--secondary); font-weight: 500; font-size: .8rem; text-transform: uppercase;
+                letter-spacing: .08em; display: block; margin-bottom: .2em; }
+
+  /* Una tarjeta por solución */
+  .soluciones { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.1rem; }
+  .sol { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.1em 1.3em;
+         box-shadow: var(--shadow-md); display: flex; flex-direction: column; gap: .5rem; }
+  .sol .cab { display: flex; align-items: center; gap: .7rem; }
+  .sol .cab img { width: 38px; height: 38px; border-radius: 6px; }
+  .sol .nombre { font-size: 1.2rem; font-weight: 600; }
+  .sol p { font-size: 1.05rem; margin: 0; }
+  .sol .como { color: var(--muted-foreground); font-size: .98rem; }
+  .tipo { display: inline-block; font-size: .7rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase;
+          padding: .2em .6em; border-radius: 999px; border: 1px solid; width: fit-content; }
+  .tipo.aws { color: var(--aws); border-color: rgba(251,191,36,.45); }
+  .tipo.strands { color: var(--primary); border-color: rgba(13,230,180,.45); }
+  .tipo.practica { color: var(--practica); border-color: rgba(96,165,250,.45); }
+
   .pie { margin-top: 1.2rem; font-size: .95rem; color: var(--muted-foreground); }
   .pie b { color: var(--secondary); font-weight: 500; }
-  table { border-collapse: collapse; font-size: 1.1rem; width: 100%; }
-  td, th { padding: .5em .8em; border-bottom: 1px solid var(--border); text-align: left; }
-  th { color: var(--muted-foreground); font-weight: 500; font-size: .9rem; }
+  .nota { margin-top: 1.1rem; font-size: 1.05rem; color: var(--muted-foreground); }
+
+  table { border-collapse: collapse; font-size: 1.05rem; width: 100%; }
+  td, th { padding: .45em .8em; border-bottom: 1px solid var(--border); text-align: left; }
+  th { color: var(--muted-foreground); font-weight: 500; font-size: .88rem; }
   td.num { font-family: "Geist Mono", monospace; text-align: right; }
   table.cifras th:not(:first-child) { text-align: right; }
-  .escalera { display: flex; gap: .4rem; flex-wrap: wrap; margin-bottom: 1.6rem; }
-  .escalera span { font-size: .8rem; padding: .3em .7em; border-radius: 999px; border: 1px solid var(--border);
+
+  .escalera { display: flex; gap: .4rem; flex-wrap: wrap; margin-bottom: 1.4rem; }
+  .escalera span { font-size: .78rem; padding: .3em .7em; border-radius: 999px; border: 1px solid var(--border);
                    color: var(--muted-foreground); background: var(--card); }
   .escalera span.hecha { color: var(--primary); border-color: rgba(13,230,180,.35); }
   .escalera span.actual { color: var(--background); background: var(--primary); border-color: var(--primary); font-weight: 600; }
-  .ciclo { display: flex; align-items: center; gap: .8rem; flex-wrap: wrap; }
-  .ciclo div { background: var(--muted); padding: .6em .9em; border-radius: var(--radius); font-size: 1rem; }
-  .ciclo span { color: var(--primary); font-size: 1.4rem; }
+
+  .ciclo { display: flex; align-items: center; gap: .7rem; flex-wrap: wrap; }
+  .ciclo div { background: var(--muted); padding: .55em .85em; border-radius: var(--radius); font-size: .98rem; }
+  .ciclo span { color: var(--primary); font-size: 1.3rem; }
+
+  .glosario { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.1rem; }
+  .glosario .sol .nombre { color: var(--primary); }
+
   .contexto { display: grid; grid-template-columns: 5.5rem 1fr; gap: .45rem 1rem; align-items: center; }
-  .contexto .fila { display: flex; gap: .3rem; }
-  .b { padding: .45em .7em; border-radius: 6px; font-size: .9rem; white-space: nowrap; }
+  .contexto .fila { display: flex; gap: .3rem; flex-wrap: wrap; }
+  .b { padding: .4em .65em; border-radius: 6px; font-size: .88rem; white-space: nowrap; }
   .b.cache { background: rgba(13,230,180,.15); color: var(--primary); border: 1px solid rgba(13,230,180,.35); }
-  .b.nuevo { background: rgba(251,191,36,.12); color: var(--warning); border: 1px solid rgba(251,191,36,.35); }
+  .b.nuevo { background: rgba(251,191,36,.12); color: var(--aws); border: 1px solid rgba(251,191,36,.35); }
   .contexto .et { color: var(--muted-foreground); font-size: .9rem; }
-  .leyenda { display: flex; gap: 1.2rem; margin-top: .8rem; font-size: .9rem; }
+  .leyenda { display: flex; gap: 1rem; margin-top: .8rem; }
+
   .pasos { display: flex; gap: .6rem; flex-wrap: wrap; }
   .pasos div { background: var(--card); border: 1px solid var(--border); padding: .7em 1em; border-radius: var(--radius); }
   .pasos div b { color: var(--primary); display: block; font-size: .8rem; font-weight: 500; }
@@ -82,230 +102,422 @@
 <section>
   <p class="marca" style="font-weight:500">Taller de agentes</p>
   <h1>Agentes en AWS,<br>pieza por pieza</h1>
-  <p class="tenue">Empezamos con un modelo solo y agregamos una pieza por vez.<br>
-     En cada una: qué necesitamos, qué implica y qué lo resuelve.</p>
+  <p class="tenue">Arrancamos con un modelo solo. En cada diapositiva aparece un problema nuevo<br>
+     y la pieza que lo resuelve.</p>
 </section>
 
 <section>
   <h2>Qué es un agente</h2>
+  <p class="problema" style="border-color:var(--primary)">Un programa donde un modelo de IA decide qué hacer, lo hace con funciones nuestras, mira el resultado y repite hasta terminar.</p>
+  <div class="ciclo">
+    <div>Pregunta</div><span>→</span><div>el modelo decide qué función usar</div><span>→</span>
+    <div>nuestro código la ejecuta</div><span>→</span><div>el modelo lee el resultado</div><span>↺</span><div>Respuesta</div>
+  </div>
+  <p class="nota">Un chatbot contesta con lo que sabe. Un agente primero averigua.</p>
+</section>
+
+<section>
+  <h2>Cuatro palabras que vamos a usar</h2>
+  <div class="glosario">
+    <div class="sol"><span class="nombre">Token</span><p>La unidad en la que el modelo lee y escribe. Una palabra son uno o dos tokens. Se paga por token.</p></div>
+    <div class="sol"><span class="nombre">Contexto</span><p>Todo lo que el modelo recibe en un pedido: instrucciones, conversación y resultados. Tiene un tamaño máximo.</p></div>
+    <div class="sol"><span class="nombre">Tool o herramienta</span><p>Una función nuestra que el agente puede pedir que ejecutemos. Por ejemplo, consultar una base.</p></div>
+    <div class="sol"><span class="nombre">Vuelta</span><p>Una ida y vuelta con el modelo. Una pregunta puede llevar varias vueltas si usa herramientas.</p></div>
+  </div>
+  <p class="nota">En cada solución vas a ver de dónde sale:
+    <span class="tipo aws">AWS</span> un servicio de AWS,
+    <span class="tipo strands">Strands</span> el SDK para armar agentes,
+    <span class="tipo practica">Práctica</span> una forma de diseñar.</p>
+</section>
+
+<!-- ============ Conceptos básicos ============ -->
+<section>
+  <p class="marca" style="font-weight:500">Conceptos básicos</p>
+  <h2>Tres piezas, cada una con su trabajo</h2>
+  <div class="soluciones">
+    <div class="sol"><span class="tipo aws">AWS</span>
+      <div class="cab"><img src="img/bedrock.svg" alt=""><span class="nombre">Amazon Bedrock</span></div>
+      <p><b>El modelo.</b> Recibe texto y devuelve texto, o un pedido de usar una herramienta.</p></div>
+    <div class="sol"><span class="tipo strands">Strands</span>
+      <div class="cab"><span class="nombre">Strands Agents</span></div>
+      <p><b>El agente.</b> Junta el modelo, las instrucciones y las herramientas, y maneja el ciclo de vueltas.</p></div>
+    <div class="sol"><span class="tipo strands">Strands</span>
+      <div class="cab"><span class="nombre">strands-harness</span></div>
+      <p><b>El agente con accesorios.</b> Un agente de Strands que ya trae piezas listas para tareas largas.</p></div>
+  </div>
+  <div class="ciclo abajo">
+    <div>Tu código</div><span>→</span><div>Agente de Strands<br><span class="tenue" style="font-size:.85rem">prompt + tools + ciclo</span></div>
+    <span>⇄</span><div>Modelo en Bedrock</div>
+  </div>
+</section>
+
+<section>
+  <h2>Amazon Bedrock</h2>
+  <p class="problema" style="border-color:var(--aws)">Un servicio de AWS para usar modelos de IA de varias empresas con una sola API, sin servidores propios.</p>
+  <div class="soluciones">
+    <div class="sol"><div class="cab"><span class="nombre">Modelos</span></div>
+      <p>Claude (Anthropic), Nova (Amazon), Llama (Meta), Mistral y otros. Se elige uno por su id.</p>
+      <p class="como"><code>us.anthropic.claude-haiku-4-5-…</code>: el prefijo <code>us.</code> deja que AWS lo atienda en cualquier región de EE. UU.</p></div>
+    <div class="sol"><div class="cab"><span class="nombre">Converse API</span></div>
+      <p>La misma forma de pedido para todos los modelos: mensajes, instrucciones y herramientas.</p>
+      <p class="como">Cambiar de modelo es cambiar un id, no reescribir código.</p></div>
+    <div class="sol"><div class="cab"><span class="nombre">Pago y seguridad</span></div>
+      <p>Se paga por token de entrada y de salida. Sin cargo fijo.</p>
+      <p class="como">Permisos con IAM, como cualquier servicio de AWS. Lo que se manda no se usa para entrenar.</p></div>
+  </div>
+  <p class="nota">Para qué lo usamos: es el "cerebro" del agente. Todo lo demás corre en nuestra máquina o en nuestra cuenta.</p>
+</section>
+
+<section>
+  <h2>El prompt: las instrucciones del agente</h2>
   <div class="dos">
     <div>
-      <p>Un modelo de lenguaje que, en un ciclo, decide qué herramienta usar, mira el resultado y sigue hasta terminar.</p>
+      <p>El modelo recibe dos tipos de texto:</p>
       <ul>
-        <li><b>Modelo</b>: razona y decide. No ejecuta nada.</li>
-        <li><b>Herramientas</b>: funciones nuestras, como consultar una base, leer un archivo o llamar una API.</li>
-        <li><b>Ciclo</b>: el código que corre las herramientas y le devuelve el resultado al modelo.</li>
+        <li><b>Prompt de sistema</b>: quién es, qué reglas sigue y cómo responde. Se escribe una vez y vale para toda la conversación.</li>
+        <li><b>Mensaje del usuario</b>: la pregunta de cada momento.</li>
+      </ul>
+      <p class="abajo">Un buen prompt de sistema dice:</p>
+      <ul>
+        <li>el rol ("sos un analista de…");</li>
+        <li>las reglas ("nunca inventes números");</li>
+        <li>cómo usar las herramientas;</li>
+        <li>el formato y el tono de la respuesta.</li>
       </ul>
     </div>
-    <div class="card">
-      <h3>Chatbot o agente</h3>
-      <p>Un chatbot responde con lo que sabe el modelo.</p>
-      <p>Un agente investiga: consulta, cruza datos, verifica y recién después responde.</p>
+<pre>agente = Agent(
+    model=bedrock,
+    system_prompt=(
+        "Sos un analista de soporte. "
+        "Respondé solo con datos de las "
+        "herramientas; nunca inventes. "
+        "Si la pregunta es amplia, "
+        "investigá antes de responder. "
+        "Respondé en 5 líneas como máximo."
+    ),
+)
+
+agente("¿Por qué falló el pedido 123?")</pre>
+  </div>
+  <p class="nota">El prompt define cuánto se anima a hacer solo: con "pedí aclaraciones si dudás", pregunta en vez de investigar.</p>
+</section>
+
+<section>
+  <h2>Las tools: lo que el agente puede hacer</h2>
+  <div class="dos">
+    <div>
+      <p>Una tool es una función nuestra. El modelo no ve su código: ve tres cosas y con eso decide cuándo y cómo usarla.</p>
+      <ul>
+        <li><b>Nombre</b>: <code>consultar_pedido</code></li>
+        <li><b>Descripción</b>: la docstring. Es el manual para el modelo.</li>
+        <li><b>Parámetros</b>: salen de los tipos de Python.</li>
+      </ul>
+      <p class="abajo">Buenas tools:</p>
+      <ul>
+        <li>hacen una sola cosa;</li>
+        <li>devuelven poco: totales, no miles de filas;</li>
+        <li>dicen qué valores acepta cada parámetro;</li>
+        <li>si son de solo lectura, no pueden romper nada.</li>
+      </ul>
+    </div>
+    <div>
+<pre>@tool
+def consultar_pedido(id: str) -> str:
+    """Devuelve estado y fecha de un pedido.
+
+    Args:
+        id: número de pedido, ej. "123".
+    """
+    return json.dumps(base.buscar(id))</pre>
+      <p class="tenue abajo" style="font-size:1rem">Lo que el modelo pide en una vuelta:</p>
+<pre>{"name": "consultar_pedido",
+ "input": {"id": "123"}}</pre>
     </div>
   </div>
+</section>
+
+<section>
+  <h2>Strands Agents</h2>
+  <p class="problema" style="border-color:var(--primary)">Un SDK de Python, open source y hecho por AWS, para armar agentes con pocas líneas. Funciona con Bedrock y también con otros proveedores de modelos.</p>
+  <div class="soluciones">
+    <div class="sol"><div class="cab"><span class="nombre"><code>Agent</code></span></div>
+      <p>Modelo + prompt de sistema + tools. Lo llamás como una función y hace todas las vueltas que haga falta.</p></div>
+    <div class="sol"><div class="cab"><span class="nombre">Conversación</span></div>
+      <p>Guarda los mensajes en <code>agente.messages</code>. La pregunta siguiente sabe de qué se habló.</p></div>
+    <div class="sol"><div class="cab"><span class="nombre">Lo que trae además</span></div>
+      <p class="como">Salida estructurada, streaming, límites de vueltas y tokens, resumen de conversación, tools por MCP y varios agentes trabajando juntos.</p></div>
+  </div>
+<pre class="abajo">from strands import Agent
+from strands.models import BedrockModel
+
+agente = Agent(model=BedrockModel(model_id="us.anthropic.claude-haiku-4-5-20251001-v1:0"),
+               system_prompt="Sos un analista de soporte.", tools=[consultar_pedido])
+resultado = agente("¿Por qué falló el pedido 123?")</pre>
+  <p class="nota">Para qué lo usamos: para no programar el ciclo de vueltas a mano.</p>
+</section>
+
+<section>
+  <h2>strands-harness</h2>
+  <p class="problema" style="border-color:var(--primary)">Una librería del equipo de Strands que arma un agente con piezas ya resueltas. Es un <code>Agent</code> de Strands con accesorios que se prenden de a uno.</p>
+  <div class="soluciones">
+    <div class="sol"><div class="cab"><span class="nombre">Tools incluidas</span></div>
+      <p class="como"><code>shell</code>, <code>read</code>, <code>write</code> y <code>edit</code> de archivos, <code>web_fetch</code>, <code>web_search</code> y <code>subagent</code> para delegar en otro agente.</p></div>
+    <div class="sol"><div class="cab"><span class="nombre">Contexto</span></div>
+      <p class="como">Cuando la conversación crece, archiva lo viejo y lo trae de vuelta si hace falta. También aplica caché.</p></div>
+    <div class="sol"><div class="cab"><span class="nombre">Memoria y skills</span></div>
+      <p class="como">Sesiones que se retoman, memoria entre corridas e instrucciones reutilizables (skills).</p></div>
+  </div>
+<pre class="abajo">agente = create_harness(model=bedrock, tools=[consultar_pedido], system_prompt="...",
+                        builtin_tools=["subagent"],   # solo lo que hace falta
+                        session=False, memory=False, skills=False)</pre>
+  <p class="nota">Para qué lo usamos: tareas largas que leen mucho. Para preguntas cortas alcanza con <code>Agent</code>: el harness cuesta más.</p>
+</section>
+
+<section>
+  <h2>Cuándo conviene un agente</h2>
+  <div class="dos">
+    <div class="sol"><span class="tipo practica">Sí</span>
+      <ul><li>No sabés de antemano qué pasos van a hacer falta.</li>
+          <li>Hay que leer, cruzar y resumir información de varios lados.</li>
+          <li>Un borrador que revisa una persona ya ahorra trabajo.</li></ul></div>
+    <div class="sol"><span class="tipo aws">No</span>
+      <ul><li>Los pasos son siempre los mismos: alcanza con un script.</li>
+          <li>Hace falta exactitud total sin revisión humana.</li>
+          <li>Se repite millones de veces y el costo por token pesa.</li></ul></div>
+  </div>
+  <p class="nota">Desde acá subimos una escalera: cada diapositiva trae un problema nuevo y la pieza que lo resuelve.</p>
 </section>
 
 <!-- ============ Piezas ============ -->
 <section data-pieza="1">
-  <h2>Necesito un modelo que razone</h2>
-  <div class="par">
-    <div class="card implica"><h3>Qué implica</h3>
-      <ul><li>No vamos a entrenar ni hostear un modelo.</li><li>Los datos no pueden terminar entrenando a un tercero.</li>
-          <li>Tiene que pasar por los permisos de AWS que ya usamos.</li></ul></div>
-    <div class="card resuelve"><h3>Qué lo resuelve</h3>
-      <div class="servicio"><img src="img/bedrock.svg" alt=""><b>Amazon Bedrock</b></div>
-      <p>Modelos de Anthropic, Amazon, Meta y otros detrás de una sola API.</p>
-      <ul><li>Pago por token, sin servidores.</li><li>Permisos con IAM.</li><li>Los pedidos no se usan para entrenar modelos.</li></ul></div>
+  <h2>1. Un modelo de IA</h2>
+  <p class="problema"><b>Problema</b>Queremos usar un modelo sin montar servidores y sin que nuestros datos sirvan para entrenar el modelo de otro.</p>
+  <div class="soluciones">
+    <div class="sol"><span class="tipo aws">AWS</span>
+      <div class="cab"><img src="img/bedrock.svg" alt=""><span class="nombre">Amazon Bedrock</span></div>
+      <p>Elegimos un modelo por su id y lo llamamos con la Converse API.</p>
+      <p class="como">Empezamos con Haiku: es el más barato y alcanza para la mayoría de los agentes. Si en algún caso no alcanza, se cambia el id.</p></div>
+    <div class="sol"><h3>Precio por millón de tokens</h3>
+      <table class="cifras">
+        <tr><th>Modelo</th><th>Entrada</th><th>Salida</th></tr>
+        <tr><td>Claude Haiku 4.5</td><td class="num">US$ 1</td><td class="num">US$ 5</td></tr>
+        <tr><td>Claude Sonnet 4.6</td><td class="num">US$ 3</td><td class="num">US$ 15</td></tr>
+      </table>
+      <p class="como">Para tareas más difíciles, Sonnet: razona mejor y cuesta 3 veces más.</p></div>
   </div>
-  <table class="abajo cifras">
-    <tr><th>US$ por millón de tokens</th><th>Entrada</th><th>Salida</th></tr>
-    <tr><td>Claude Haiku 4.5</td><td class="num">1</td><td class="num">5</td></tr>
-    <tr><td>Claude Sonnet 4.6</td><td class="num">3</td><td class="num">15</td></tr>
-  </table>
   <p class="pie"><b>Taller</b> · pasos 0 y 1</p>
 </section>
 
 <section data-pieza="2">
-  <h2>Necesito que el equipo lo use sin riesgo</h2>
-  <div class="par">
-    <div class="card implica"><h3>Qué implica</h3>
-      <ul><li>Repartir access keys de AWS es peligroso.</li><li>Nadie tiene que poder usar modelos caros ni otros servicios.</li>
-          <li>El acceso tiene que vencer solo.</li></ul></div>
-    <div class="card resuelve"><h3>Qué lo resuelve</h3>
-      <div class="servicios">
-        <div class="servicio"><img src="img/bedrock.svg" alt=""><b>API key de Bedrock</b></div>
-        <div class="servicio"><img src="img/iam.svg" alt=""><b>IAM</b></div>
-        <div class="servicio"><img src="img/budgets.svg" alt=""><b>AWS Budgets</b></div>
-      </div>
-      <ul><li>La key es una sola variable de entorno y vence sola.</li>
-          <li>La política IAM limita qué modelo se puede invocar y hasta qué fecha.</li>
-          <li>Budgets avisa por mail si el gasto pasa un monto.</li></ul></div>
+  <h2>2. Acceso para el equipo</h2>
+  <p class="problema"><b>Problema</b>Todos necesitan llamar al modelo, pero no queremos repartir credenciales de AWS que sirvan para otra cosa ni que queden vivas para siempre.</p>
+  <div class="soluciones">
+    <div class="sol"><span class="tipo aws">AWS</span>
+      <div class="cab"><img src="img/bedrock.svg" alt=""><span class="nombre">API key de Bedrock</span></div>
+      <p>Una clave que solo sirve para Bedrock y tiene fecha de vencimiento.</p>
+      <p class="como">Se carga en una variable de entorno. No hace falta instalar ni configurar nada de AWS.</p></div>
+    <div class="sol"><span class="tipo aws">AWS</span>
+      <div class="cab"><img src="img/iam.svg" alt=""><span class="nombre">IAM</span></div>
+      <p>El sistema de permisos de AWS. Define qué puede hacer cada credencial.</p>
+      <p class="como">A la clave del taller le permitimos solo un modelo (Haiku) y solo hasta una fecha.</p></div>
+    <div class="sol"><span class="tipo aws">AWS</span>
+      <div class="cab"><img src="img/budgets.svg" alt=""><span class="nombre">AWS Budgets</span></div>
+      <p>Alertas de gasto.</p>
+      <p class="como">Manda un mail si lo gastado en Bedrock pasa un monto que elegimos.</p></div>
   </div>
   <p class="pie"><b>Taller</b> · paso 0</p>
 </section>
 
 <section data-pieza="3">
-  <h2>El modelo no conoce nuestros datos</h2>
-  <div class="par">
-    <div class="card implica"><h3>Qué implica</h3>
-      <ul><li>Darle funciones para consultar.</li><li>Un ciclo que ejecute lo que pide y le devuelva el resultado.</li>
-          <li>Explicarle cada función para que sepa cuándo y cómo usarla.</li></ul></div>
-    <div class="card resuelve"><h3>Qué lo resuelve</h3>
-      <div class="servicio"><img src="img/bedrock.svg" alt=""><b>Tool use de Bedrock</b></div>
-      <p>El modelo responde "llamá a esta función con estos argumentos" en vez de texto.</p>
-      <p><b>Strands Agents</b>, el SDK open source de AWS: con <code>@tool</code> una función de Python pasa a ser una herramienta, y el ciclo ya está hecho.</p></div>
+  <h2>3. Que use nuestros datos</h2>
+  <p class="problema"><b>Problema</b>El modelo solo sabe lo que aprendió al entrenarse. No puede ver nuestra base, nuestros archivos ni nuestras APIs.</p>
+  <div class="soluciones">
+    <div class="sol"><span class="tipo aws">AWS</span>
+      <div class="cab"><img src="img/bedrock.svg" alt=""><span class="nombre">Tool use de Bedrock</span></div>
+      <p>Le contamos al modelo qué funciones tenemos. En vez de contestar, puede pedirnos que ejecutemos una.</p>
+      <p class="como">El modelo no ejecuta nada: solo dice "llamá a <code>consultar_pedido</code> con id 123".</p></div>
+    <div class="sol"><span class="tipo strands">Strands</span>
+      <div class="cab"><span class="nombre">Strands Agents</span></div>
+      <p>Un SDK de Python, open source y hecho por AWS, que se encarga del ciclo: ejecuta lo que pide el modelo, le devuelve el resultado y repite hasta que termina.</p>
+      <p class="como">Con poner <code>@tool</code> arriba de una función, el agente ya la puede usar. La docstring le explica para qué sirve.</p></div>
   </div>
-  <div class="ciclo abajo">
-    <div>"¿En qué estado está el pedido 123?"</div><span>→</span><div>el modelo pide <code>consultar_pedido(id="123")</code></div><span>→</span>
-    <div>Strands la ejecuta</div><span>→</span><div>el modelo lee el resultado</div><span>↺</span><div>Respuesta</div>
-  </div>
+<pre class="abajo">@tool
+def consultar_pedido(id: str) -> str:
+    """Devuelve el estado de un pedido."""
+    return base.buscar(id)
+
+agente = Agent(model=bedrock, tools=[consultar_pedido])
+agente("¿En qué estado está el pedido 123?")</pre>
   <p class="pie"><b>Taller</b> · paso 2</p>
 </section>
 
 <section data-pieza="4">
-  <h2>La respuesta la tiene que usar un sistema</h2>
-  <div class="par">
-    <div class="card implica"><h3>Qué implica</h3>
-      <ul><li>Texto libre no se puede guardar, comparar ni mandar a otra API.</li><li>Parsear texto es frágil.</li></ul></div>
-    <div class="card resuelve"><h3>Qué lo resuelve</h3>
-      <p><b>Salida estructurada</b> de Strands: le pasás una clase pydantic y devuelve un objeto validado. Si no cumple el esquema, le pide al modelo que lo corrija.</p></div>
-  </div>
-<pre class="abajo">class Resumen(BaseModel):
+  <h2>4. Una respuesta que entienda otro programa</h2>
+  <p class="problema"><b>Problema</b>El modelo contesta en texto libre. Otro programa no puede leerlo de forma confiable para guardarlo, compararlo o mandarlo a otra API.</p>
+  <div class="soluciones">
+    <div class="sol"><span class="tipo strands">Strands</span>
+      <div class="cab"><span class="nombre">Salida estructurada</span></div>
+      <p>Definís la forma de la respuesta con una clase de Python, y el agente tiene que devolver un objeto con esa forma.</p>
+      <p class="como">Strands revisa que cumpla. Si falta un campo o un valor no es válido, le pide al modelo que lo corrija.</p></div>
+<pre>class Resumen(BaseModel):
     titulo: str
     prioridad: Literal["baja", "media", "alta"]
     acciones: list[str]
 
-resultado = agente("Resumí este incidente", structured_output_model=Resumen)
-resultado.structured_output.prioridad   # "alta"</pre>
+r = agente("Resumí este incidente",
+           structured_output_model=Resumen)
+r.structured_output.prioridad   # "alta"</pre>
+  </div>
   <p class="pie"><b>Taller</b> · paso 3</p>
 </section>
 
 <section data-pieza="5">
-  <h2>Las preguntas reales son abiertas</h2>
-  <div class="par">
-    <div class="card implica"><h3>Qué implica</h3>
-      <ul><li>Ninguna función sola responde "¿por qué bajaron las ventas?".</li><li>El agente combina varias herramientas y arma su propio plan.</li>
-          <li>A veces deduce en vez de verificar, o corta antes de responder todo.</li></ul></div>
-    <div class="card resuelve"><h3>Qué lo resuelve</h3>
-      <ul><li>Herramientas que devuelven agregados, no miles de filas.</li><li>Docstrings con los valores válidos de cada parámetro.</li>
-          <li>Si un número importa, que lo calcule el código y no el modelo.</li></ul></div>
+  <h2>5. Preguntas que necesitan varias consultas</h2>
+  <p class="problema"><b>Problema</b>"¿Por qué bajaron las ventas?" no se responde con una sola consulta. Hay que mirar varias cosas y cruzarlas.</p>
+  <div class="soluciones">
+    <div class="sol"><span class="tipo practica">Práctica</span>
+      <div class="cab"><span class="nombre">Varias herramientas chicas</span></div>
+      <p>Le damos varias funciones simples y el agente decide cuáles usar y en qué orden.</p>
+      <p class="como">Cada una hace una cosa: contar, agrupar, buscar un detalle.</p></div>
+    <div class="sol"><span class="tipo practica">Práctica</span>
+      <div class="cab"><span class="nombre">Devolver resúmenes</span></div>
+      <p>Que cada herramienta devuelva totales o agrupados, no miles de filas.</p>
+      <p class="como">Es más barato y el modelo se confunde menos.</p></div>
+    <div class="sol"><span class="tipo practica">Práctica</span>
+      <div class="cab"><span class="nombre">Los números, por código</span></div>
+      <p>El modelo puede deducir un número en vez de calcularlo, y lo dice igual de seguro.</p>
+      <p class="como">Si un número importa, que salga de una herramienta.</p></div>
   </div>
   <p class="pie"><b>Taller</b> · paso 4</p>
 </section>
 
 <section data-pieza="6">
-  <h2>Cada vuelta cuesta más que la anterior</h2>
-  <div class="par">
-    <div class="card implica"><h3>Qué implica</h3>
-      <ul><li>El modelo no tiene memoria: en cada vuelta se le manda <b>toda</b> la conversación de nuevo.</li>
-          <li>Una investigación larga puede salirse de presupuesto.</li></ul></div>
-    <div class="card resuelve"><h3>Qué lo resuelve</h3>
-      <div class="servicio"><img src="img/bedrock.svg" alt=""><b>Prompt caching de Bedrock</b></div>
-      <ul><li>Lo que ya se mandó antes se lee de caché y se cobra al 10%.</li>
-          <li><b>Límites</b> de Strands: vueltas y tokens por pedido.</li>
-          <li><b>Gestor de conversación</b>: resume lo viejo cuando el contexto se llena.</li></ul></div>
-  </div>
-  <div class="card abajo">
-    <h3>Lo que recibe el modelo en cada vuelta</h3>
+  <h2>6. El costo</h2>
+  <p class="problema"><b>Problema</b>El modelo no recuerda nada entre vueltas. En cada vuelta hay que mandarle otra vez toda la conversación, así que cada vuelta es más cara que la anterior.</p>
+  <div class="sol" style="margin-bottom:1.1rem">
+    <h3>Lo que se le manda al modelo en cada vuelta</h3>
     <div class="contexto">
       <span class="et">Vuelta 1</span>
-      <div class="fila"><span class="b nuevo">Prompt de sistema</span><span class="b nuevo">Herramientas</span><span class="b nuevo">Pregunta</span></div>
+      <div class="fila"><span class="b nuevo">Instrucciones</span><span class="b nuevo">Herramientas</span><span class="b nuevo">Pregunta</span></div>
       <span class="et">Vuelta 2</span>
-      <div class="fila"><span class="b cache">Prompt de sistema</span><span class="b cache">Herramientas</span><span class="b cache">Pregunta</span><span class="b nuevo">Pedido 1</span><span class="b nuevo">Resultado 1</span></div>
+      <div class="fila"><span class="b cache">Instrucciones</span><span class="b cache">Herramientas</span><span class="b cache">Pregunta</span><span class="b nuevo">Pedido 1</span><span class="b nuevo">Resultado 1</span></div>
       <span class="et">Vuelta 3</span>
-      <div class="fila"><span class="b cache">Prompt de sistema</span><span class="b cache">Herramientas</span><span class="b cache">Pregunta</span><span class="b cache">Pedido 1</span><span class="b cache">Resultado 1</span><span class="b nuevo">Pedido 2</span><span class="b nuevo">Resultado 2</span></div>
+      <div class="fila"><span class="b cache">Instrucciones</span><span class="b cache">Herramientas</span><span class="b cache">Pregunta</span><span class="b cache">Pedido 1</span><span class="b cache">Resultado 1</span><span class="b nuevo">Pedido 2</span><span class="b nuevo">Resultado 2</span></div>
     </div>
-    <div class="leyenda"><span class="b nuevo">nuevo: precio completo</span><span class="b cache">repetido, con caché: 10%</span></div>
+    <div class="leyenda"><span class="b nuevo">nuevo: precio completo</span><span class="b cache">repetido: con caché se paga el 10%</span></div>
+  </div>
+  <div class="soluciones">
+    <div class="sol"><span class="tipo aws">AWS</span>
+      <div class="cab"><img src="img/bedrock.svg" alt=""><span class="nombre">Prompt caching</span></div>
+      <p>Bedrock guarda unos minutos lo que ya le mandaste. Si lo volvés a mandar, lo cobra al 10%.</p></div>
+    <div class="sol"><span class="tipo strands">Strands</span>
+      <div class="cab"><span class="nombre">Límites</span></div>
+      <p>Cortan el agente si pasa una cantidad de vueltas o de tokens, para que una pregunta rara no se coma el presupuesto.</p></div>
+    <div class="sol"><span class="tipo strands">Strands</span>
+      <div class="cab"><span class="nombre">Resumen de conversación</span></div>
+      <p>Cuando la conversación se alarga, reemplaza los mensajes viejos por un resumen corto.</p></div>
   </div>
   <p class="pie"><b>Taller</b> · paso 5</p>
 </section>
 
 <section data-pieza="7">
-  <h2>No puedo dejar que actúe solo</h2>
-  <div class="par">
-    <div class="card implica"><h3>Qué implica</h3>
-      <ul><li>Un mail mal enviado o un registro mal modificado no se deshace.</li><li>El modelo suena igual de seguro cuando se equivoca.</li></ul></div>
-    <div class="card resuelve"><h3>Qué lo resuelve</h3>
-      <ul><li><b>El agente propone, una persona aprueba, el código escribe.</b> El agente no tiene herramientas que modifiquen nada.</li>
-          <li>Validaciones por código antes de la aprobación.</li></ul>
-      <div class="servicio abajo"><img src="img/bedrock.svg" alt=""><b>Bedrock Guardrails</b></div>
-      <p>Filtra contenido no deseado y datos sensibles en la entrada y la salida del modelo.</p></div>
+  <h2>7. Que no actúe solo</h2>
+  <p class="problema"><b>Problema</b>El modelo se equivoca con la misma seguridad con la que acierta. Si puede mandar un mail o modificar un registro, un error llega a otra gente.</p>
+  <div class="soluciones">
+    <div class="sol"><span class="tipo practica">Práctica</span>
+      <div class="cab"><span class="nombre">Humano en el medio</span></div>
+      <p>El agente propone. Una persona aprueba, corrige o descarta. Recién ahí nuestro código ejecuta.</p>
+      <p class="como">El agente no tiene ninguna herramienta que modifique algo.</p></div>
+    <div class="sol"><span class="tipo practica">Práctica</span>
+      <div class="cab"><span class="nombre">Validar con código</span></div>
+      <p>Antes de mostrarle la propuesta a la persona, el código revisa lo que se puede revisar: que los datos existan, que las fechas cierren.</p></div>
+    <div class="sol"><span class="tipo aws">AWS</span>
+      <div class="cab"><img src="img/bedrock.svg" alt=""><span class="nombre">Bedrock Guardrails</span></div>
+      <p>Filtros que se aplican a lo que entra y sale del modelo: temas prohibidos, lenguaje ofensivo, datos personales.</p></div>
   </div>
   <p class="pie"><b>Taller</b> · paso 6</p>
 </section>
 
 <section data-pieza="8">
-  <h2>Una sola mirada se equivoca</h2>
-  <div class="par">
-    <div class="card implica"><h3>Qué implica</h3>
-      <ul><li>Un segundo agente con otro rol revisa lo que hizo el primero.</li><li>Hay que decidir quién llama a quién.</li></ul></div>
-    <div class="card resuelve"><h3>Qué lo resuelve</h3>
-      <ul><li><b>En cadena</b>: el código llama a uno y después al otro. Predecible.</li>
-          <li><b>Agente como herramienta</b>: <code>revisor.as_tool()</code>, y el primero decide cuándo consultarlo. Flexible.</li>
-          <li>Strands suma el costo de los dos.</li></ul></div>
+  <h2>8. Una segunda opinión</h2>
+  <p class="problema"><b>Problema</b>Un agente no suele darse cuenta de sus propios errores.</p>
+  <div class="soluciones">
+    <div class="sol"><span class="tipo practica">Práctica</span>
+      <div class="cab"><span class="nombre">Un agente revisor</span></div>
+      <p>Otro agente, con otras instrucciones, lee el resultado y marca lo que no está respaldado.</p>
+      <p class="como">Si no le das herramientas, solo puede revisar coherencia: no detecta un número falso.</p></div>
+    <div class="sol"><span class="tipo strands">Strands</span>
+      <div class="cab"><span class="nombre">Agente como herramienta</span></div>
+      <p>Con <code>revisor.as_tool()</code>, un agente pasa a ser una herramienta de otro, que decide cuándo consultarlo.</p>
+      <p class="como">La alternativa es encadenarlos desde el código: primero uno, después el otro. Es más predecible.</p></div>
   </div>
-  <p class="tenue abajo">Un revisor que no puede consultar datos solo revisa coherencia: no detecta un número falso.</p>
   <p class="pie"><b>Taller</b> · paso 7</p>
 </section>
 
 <section data-pieza="9">
-  <h2>Las tareas grandes llenan el contexto</h2>
-  <div class="par">
-    <div class="card implica"><h3>Qué implica</h3>
-      <ul><li>Revisar un repositorio de miles de archivos no entra en una conversación.</li><li>Cada herramienta que se agrega es un permiso más para el modelo.</li></ul></div>
-    <div class="card resuelve"><h3>Qué lo resuelve</h3>
-      <p><b>strands-harness</b>: un agente con piezas listas que se prenden de a una.</p>
-      <ul><li><code>subagent</code>: delega una sub-tarea en un hijo con contexto limpio, que devuelve solo la conclusión.</li>
-          <li><code>context_manager</code>: archiva lo viejo y lo recupera si hace falta.</li>
-          <li>También: shell, edición de archivos, memoria, skills. Apagados si no se usan.</li></ul></div>
+  <h2>9. Tareas que no entran en una conversación</h2>
+  <p class="problema"><b>Problema</b>Revisar un repositorio de miles de archivos llena el contexto mucho antes de terminar.</p>
+  <div class="soluciones">
+    <div class="sol"><span class="tipo strands">Strands</span>
+      <div class="cab"><span class="nombre">strands-harness</span></div>
+      <p>Una librería de Strands que arma un agente con piezas ya hechas. Se prenden solo las que hacen falta.</p>
+      <p class="como">Cada pieza prendida es un permiso más para el modelo.</p></div>
+    <div class="sol"><span class="tipo strands">Strands</span>
+      <div class="cab"><span class="nombre">Subagentes</span></div>
+      <p>El agente le encarga una parte a otro agente, que la investiga con su propio contexto y devuelve solo la conclusión.</p>
+      <p class="como">Conviene cuando cada parte lee mucho. Con datos chicos sale más caro.</p></div>
+    <div class="sol"><span class="tipo strands">Strands</span>
+      <div class="cab"><span class="nombre">Gestión de contexto</span></div>
+      <p>Saca de la conversación lo viejo, lo guarda aparte y lo vuelve a traer si el agente lo necesita.</p></div>
   </div>
-  <p class="tenue abajo">Los subagentes convienen cuando cada sub-tarea lee mucho. Con datos chicos cuestan más, porque cada hijo paga su propio contexto.</p>
   <p class="pie"><b>Taller</b> · paso 8</p>
 </section>
 
 <section data-pieza="10">
-  <h2>Lo tiene que usar otra gente</h2>
-  <div class="par">
-    <div class="card implica"><h3>Qué implica</h3>
-      <ul><li>Una API y una pantalla.</li><li>Ver la respuesta mientras se genera.</li>
-          <li>Un agente por usuario, autenticación, cortes de conexión, monitoreo.</li></ul></div>
-    <div class="card resuelve"><h3>Qué lo resuelve</h3>
-      <p><b>Streaming</b> de Strands detrás de cualquier API, por ejemplo FastAPI.</p>
-      <div class="servicio abajo"><img src="img/agentcore.svg" alt=""><b>Amazon Bedrock AgentCore</b></div>
-      <p>Para producción: ejecución de agentes sin servidores, memoria, herramientas expuestas como MCP, identidad y observabilidad.</p></div>
+  <h2>10. Que lo use otra gente</h2>
+  <p class="problema"><b>Problema</b>Un script en una computadora no le sirve al resto. El agente tiene que estar detrás de una API, con usuarios, permisos y monitoreo.</p>
+  <div class="soluciones">
+    <div class="sol"><span class="tipo strands">Strands</span>
+      <div class="cab"><span class="nombre">Streaming</span></div>
+      <p>El agente manda la respuesta de a pedazos, a medida que la genera, en vez de hacer esperar al usuario hasta el final.</p>
+      <p class="como">Se pone detrás de cualquier API web, por ejemplo FastAPI.</p></div>
+    <div class="sol"><span class="tipo aws">AWS</span>
+      <div class="cab"><img src="img/agentcore.svg" alt=""><span class="nombre">Amazon Bedrock AgentCore</span></div>
+      <p>Un servicio para correr agentes en producción sin administrar servidores.</p>
+      <p class="como">Incluye memoria entre sesiones, identidad de usuarios, acceso a herramientas y monitoreo.</p></div>
   </div>
   <p class="pie"><b>Taller</b> · paso 9</p>
 </section>
 
 <!-- ============ Cierre ============ -->
 <section>
-  <h2>La escalera completa</h2>
+  <h2>Resumen</h2>
   <table>
-    <tr><th>Necesidad</th><th>Pieza</th><th>Paso</th></tr>
-    <tr><td>Un modelo</td><td>Amazon Bedrock</td><td>0, 1</td></tr>
-    <tr><td>Acceso seguro para el equipo</td><td>API key de Bedrock, IAM, Budgets</td><td>0</td></tr>
-    <tr><td>Que use nuestros datos</td><td>Tool use y Strands <code>@tool</code></td><td>2</td></tr>
-    <tr><td>Que lo use un sistema</td><td>Salida estructurada</td><td>3</td></tr>
-    <tr><td>Preguntas abiertas</td><td>Varias herramientas que devuelven agregados</td><td>4</td></tr>
-    <tr><td>Controlar el costo</td><td>Prompt caching, límites, gestor de conversación</td><td>5</td></tr>
-    <tr><td>Que no actúe solo</td><td>Humano en el medio, validación por código, Guardrails</td><td>6</td></tr>
-    <tr><td>Una segunda mirada</td><td>Agente revisor, <code>as_tool()</code></td><td>7</td></tr>
-    <tr><td>Tareas grandes</td><td>strands-harness: subagentes y contexto</td><td>8</td></tr>
-    <tr><td>Que lo use otra gente</td><td>API con streaming; AgentCore en producción</td><td>9</td></tr>
+    <tr><th>Problema</th><th>Qué lo resuelve</th><th>Paso</th></tr>
+    <tr><td>Usar un modelo</td><td><span class="tipo aws">AWS</span> Bedrock</td><td>0, 1</td></tr>
+    <tr><td>Acceso para el equipo</td><td><span class="tipo aws">AWS</span> API key de Bedrock, IAM, Budgets</td><td>0</td></tr>
+    <tr><td>Usar nuestros datos</td><td><span class="tipo aws">AWS</span> Tool use · <span class="tipo strands">Strands</span> <code>@tool</code></td><td>2</td></tr>
+    <tr><td>Respuesta para otro programa</td><td><span class="tipo strands">Strands</span> Salida estructurada</td><td>3</td></tr>
+    <tr><td>Varias consultas</td><td><span class="tipo practica">Práctica</span> Herramientas chicas que resumen</td><td>4</td></tr>
+    <tr><td>Costo</td><td><span class="tipo aws">AWS</span> Prompt caching · <span class="tipo strands">Strands</span> Límites, resumen</td><td>5</td></tr>
+    <tr><td>Que no actúe solo</td><td><span class="tipo practica">Práctica</span> Humano en el medio · <span class="tipo aws">AWS</span> Guardrails</td><td>6</td></tr>
+    <tr><td>Segunda opinión</td><td><span class="tipo practica">Práctica</span> Revisor · <span class="tipo strands">Strands</span> <code>as_tool()</code></td><td>7</td></tr>
+    <tr><td>Tareas grandes</td><td><span class="tipo strands">Strands</span> harness: subagentes, contexto</td><td>8</td></tr>
+    <tr><td>Que lo use otra gente</td><td><span class="tipo strands">Strands</span> Streaming · <span class="tipo aws">AWS</span> AgentCore</td><td>9</td></tr>
   </table>
 </section>
 
 <section>
   <h2>Caso real: de un requerimiento a un merge request</h2>
-  <p>Todas las piezas juntas: seis agentes en fila, y nada avanza sin que una persona apruebe, corrija u omita.</p>
+  <p>Seis agentes en fila. Cada uno prepara un borrador, y nada avanza sin que una persona lo apruebe, lo corrija o lo saltee.</p>
   <div class="pasos abajo">
     <div><b>1</b>Análisis funcional</div><div><b>2</b>Impacto en componentes</div><div><b>3</b>Plan de desarrollo</div>
     <div><b>4</b>Código y MR</div><div><b>5</b>Plan de pruebas</div><div><b>6</b>Suite de pruebas</div>
   </div>
   <ul class="abajo">
-    <li>Las herramientas leen código y documentación. Crear rama, commit y MR es código común que corre después de la aprobación.</li>
-    <li>Las corridas largas van en segundo plano: un corte de conexión no las pierde.</li>
-    <li>Harness con subagentes solo en el plan de desarrollo, que es donde más código se lee: el costo bajó de US$ 1,66 a 1,05.</li>
+    <li><b>Humano en el medio:</b> los agentes solo leen código y documentación. La rama, el commit y el MR los crea nuestro código después de la aprobación.</li>
+    <li><b>Subagentes:</b> solo en el plan de desarrollo, que es donde más código se lee. El costo de ese paso bajó de US$ 1,66 a 1,05.</li>
+    <li><b>Corridas en segundo plano:</b> si se corta la conexión, el agente sigue y la página se vuelve a enganchar.</li>
   </ul>
 </section>
 
@@ -313,10 +525,10 @@ resultado.structured_output.prioridad   # "alta"</pre>
   <h2>El taller</h2>
   <div class="dos">
     <div>
-      <p>Vamos a construir un analista de operaciones de un adquirente, subiendo la escalera paso a paso.</p>
+      <p>Vamos a construir un analista de operaciones de un adquirente, sumando una pieza por paso.</p>
       <p>Comercial avisa que un comercio se quejó por rechazos, pero no sabe cuál. El agente tiene que encontrar si el problema es nuestro o del emisor, y proponer un ticket.</p>
     </div>
-    <div class="card">
+    <div class="sol">
       <h3>Los datos</h3>
       <ul>
         <li>600 transacciones ficticias de noviembre</li>
@@ -340,7 +552,7 @@ pip install -r requirements.txt
 
 $env:AWS_BEARER_TOKEN_BEDROCK = "..."
 python pasos/00_entorno/verificar.py</pre>
-    <div class="card">
+    <div class="sol">
       <h3>Para tener en cuenta</h3>
       <ul><li>Cada paso tiene un README con un ejercicio y la solución plegada.</li>
           <li>Los 10 pasos cuestan menos de US$ 0,30 por persona.</li>
@@ -353,7 +565,8 @@ python pasos/00_entorno/verificar.py</pre>
 <div id="nro"></div>
 <div id="legal">Íconos de servicios: AWS Architecture Icons</div>
 <script>
-  const PIEZAS = ["Modelo", "Acceso", "Herramientas", "Estructura", "Plan", "Costo", "Humano", "Revisor", "Harness", "API"];
+  const PIEZAS = ["Modelo", "Acceso", "Datos propios", "Formato", "Varias consultas", "Costo", "Control", "Revisión",
+                  "Tareas grandes", "Producción"];
   const s = [...document.querySelectorAll("section")];
   s.forEach((x) => {
     const n = Number(x.dataset.pieza);
