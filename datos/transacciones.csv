@@ -1,0 +1,501 @@
+id,fecha,comercio_id,comercio,rubro,marca,producto,modo_ingreso,monto,moneda,cuotas,codigo_respuesta,aprobada
+T0473,2026-11-01 00:18,C005,Tienda Online Mundo,ecommerce,visa,credito,ecommerce,12916.81,ARS,12,00,si
+T0461,2026-11-01 01:18,C010,Kiosco 24,kiosco,mastercard,credito,chip,131899.44,ARS,6,00,si
+T0092,2026-11-01 02:48,C005,Tienda Online Mundo,ecommerce,mastercard,debito,ecommerce,15891.48,ARS,1,00,si
+T0227,2026-11-01 03:47,C003,Estación Ruta 8,combustible,visa,credito,ecommerce,6566.7,ARS,1,14,no
+T0383,2026-11-01 04:30,C007,Electro Hogar,electrodomesticos,cabal,debito,contactless,8554.48,ARS,1,00,si
+T0316,2026-11-01 06:57,C006,Café del Puerto,gastronomia,mastercard,credito,contactless,11985.91,ARS,1,00,si
+T0245,2026-11-01 09:59,C001,Supermercado La Esquina,supermercado,amex,credito,contactless,10306.95,ARS,1,00,si
+T0282,2026-11-01 10:28,C003,Estación Ruta 8,combustible,mastercard,credito,contactless,37854.86,ARS,1,00,si
+T0308,2026-11-01 13:50,C004,Librería El Faro,libreria,visa,debito,chip,11258.92,ARS,1,00,si
+T0111,2026-11-02 03:20,C009,Viajes Sur,turismo,visa,debito,chip,3371.32,ARS,1,00,si
+T0061,2026-11-02 04:02,C010,Kiosco 24,kiosco,mastercard,credito,contactless,3507.89,ARS,6,00,si
+T0302,2026-11-02 05:17,C003,Estación Ruta 8,combustible,mastercard,credito,chip,12546.73,ARS,12,00,si
+T0056,2026-11-02 05:36,C007,Electro Hogar,electrodomesticos,visa,debito,contactless,44827.38,ARS,1,00,si
+T0001,2026-11-02 08:32,C002,Farmacia Central,farmacia,visa,credito,chip,9799.16,ARS,1,00,si
+T0434,2026-11-02 09:39,C009,Viajes Sur,turismo,mastercard,debito,chip,2581.95,ARS,1,00,si
+T0173,2026-11-02 10:00,C001,Supermercado La Esquina,supermercado,mastercard,debito,chip,13498.82,ARS,1,00,si
+T0374,2026-11-02 14:34,C003,Estación Ruta 8,combustible,mastercard,debito,ecommerce,6448.64,ARS,1,00,si
+T0312,2026-11-02 14:37,C002,Farmacia Central,farmacia,mastercard,credito,chip,434.77,ARS,1,05,no
+T0285,2026-11-02 21:26,C003,Estación Ruta 8,combustible,mastercard,debito,ecommerce,2235.95,ARS,1,00,si
+T0230,2026-11-03 00:19,C004,Librería El Faro,libreria,mastercard,debito,chip,11691.15,ARS,1,00,si
+T0041,2026-11-03 00:28,C010,Kiosco 24,kiosco,mastercard,debito,contactless,18886.59,ARS,1,00,si
+T0273,2026-11-03 00:48,C006,Café del Puerto,gastronomia,visa,debito,contactless,7424.55,ARS,1,00,si
+T0193,2026-11-03 01:25,C009,Viajes Sur,turismo,visa,credito,chip,42310.7,ARS,1,51,no
+T0233,2026-11-03 03:12,C009,Viajes Sur,turismo,amex,credito,qr,11817.63,ARS,3,51,no
+T0026,2026-11-03 06:46,C008,Ropa Andina,indumentaria,visa,credito,chip,10799.15,ARS,1,00,si
+T0156,2026-11-03 08:59,C007,Electro Hogar,electrodomesticos,visa,credito,contactless,14762.34,ARS,1,00,si
+T0087,2026-11-03 11:12,C005,Tienda Online Mundo,ecommerce,visa,debito,ecommerce,26311.34,ARS,1,05,no
+T0438,2026-11-03 11:24,C004,Librería El Faro,libreria,mastercard,credito,contactless,4270.29,ARS,6,00,si
+T0331,2026-11-03 13:04,C009,Viajes Sur,turismo,visa,credito,chip,11694.71,ARS,12,00,si
+T0008,2026-11-03 13:05,C003,Estación Ruta 8,combustible,visa,debito,contactless,11045.47,ARS,1,00,si
+T0307,2026-11-03 15:14,C009,Viajes Sur,turismo,mastercard,credito,chip,810.16,ARS,1,00,si
+T0381,2026-11-03 15:21,C003,Estación Ruta 8,combustible,mastercard,credito,chip,10647.46,ARS,12,00,si
+T0080,2026-11-03 17:08,C010,Kiosco 24,kiosco,cabal,debito,qr,5070.86,ARS,1,91,no
+T0232,2026-11-03 18:34,C006,Café del Puerto,gastronomia,amex,credito,chip,8622.81,ARS,1,14,no
+T0166,2026-11-03 20:55,C003,Estación Ruta 8,combustible,mastercard,credito,chip,7746.22,ARS,1,05,no
+T0117,2026-11-04 02:56,C010,Kiosco 24,kiosco,visa,debito,manual,1855.98,ARS,1,00,si
+T0030,2026-11-04 03:08,C002,Farmacia Central,farmacia,mastercard,credito,chip,4147.68,ARS,1,00,si
+T0091,2026-11-04 04:15,C007,Electro Hogar,electrodomesticos,cabal,credito,qr,15866.65,ARS,1,91,no
+T0476,2026-11-04 07:03,C006,Café del Puerto,gastronomia,visa,credito,manual,2620.03,ARS,6,00,si
+T0336,2026-11-04 07:13,C006,Café del Puerto,gastronomia,cabal,debito,qr,8699.55,ARS,1,00,si
+T0237,2026-11-04 07:29,C006,Café del Puerto,gastronomia,mastercard,credito,chip,4753.18,ARS,1,00,si
+T0224,2026-11-04 07:46,C008,Ropa Andina,indumentaria,visa,credito,ecommerce,68575.86,ARS,6,00,si
+T0143,2026-11-04 09:02,C003,Estación Ruta 8,combustible,mastercard,debito,contactless,10321.71,ARS,1,00,si
+T0421,2026-11-04 09:20,C006,Café del Puerto,gastronomia,mastercard,credito,ecommerce,25046.11,ARS,1,00,si
+T0444,2026-11-04 11:31,C005,Tienda Online Mundo,ecommerce,amex,credito,ecommerce,8865.48,ARS,12,00,si
+T0160,2026-11-04 14:32,C003,Estación Ruta 8,combustible,cabal,debito,qr,7415.73,ARS,1,00,si
+T0052,2026-11-04 16:00,C008,Ropa Andina,indumentaria,visa,credito,contactless,4081.37,ARS,6,00,si
+T0443,2026-11-04 17:32,C008,Ropa Andina,indumentaria,visa,debito,contactless,1220.18,ARS,1,00,si
+T0268,2026-11-04 20:49,C007,Electro Hogar,electrodomesticos,mastercard,debito,contactless,30303.14,ARS,1,00,si
+T0163,2026-11-04 21:30,C010,Kiosco 24,kiosco,mastercard,credito,contactless,4500.25,ARS,1,00,si
+T0355,2026-11-04 23:03,C004,Librería El Faro,libreria,mastercard,debito,manual,61221.99,ARS,1,00,si
+T0257,2026-11-04 23:21,C006,Café del Puerto,gastronomia,visa,debito,contactless,13351.74,ARS,1,00,si
+T0211,2026-11-05 01:42,C008,Ropa Andina,indumentaria,visa,debito,contactless,122847.81,ARS,1,00,si
+T0391,2026-11-05 02:23,C004,Librería El Faro,libreria,mastercard,credito,ecommerce,46054.36,ARS,1,00,si
+T0334,2026-11-05 02:35,C004,Librería El Faro,libreria,amex,credito,ecommerce,8845.41,ARS,1,91,no
+T0349,2026-11-05 03:32,C001,Supermercado La Esquina,supermercado,mastercard,credito,chip,5043.39,ARS,1,00,si
+T0425,2026-11-05 04:25,C009,Viajes Sur,turismo,visa,credito,chip,2255.42,ARS,3,00,si
+T0292,2026-11-05 05:41,C005,Tienda Online Mundo,ecommerce,mastercard,debito,ecommerce,54849.29,ARS,1,00,si
+T0344,2026-11-05 05:41,C004,Librería El Faro,libreria,visa,credito,chip,3651.24,ARS,6,00,si
+T0293,2026-11-05 05:44,C007,Electro Hogar,electrodomesticos,visa,debito,contactless,7715.13,ARS,1,00,si
+T0126,2026-11-05 05:49,C007,Electro Hogar,electrodomesticos,visa,credito,chip,7718.88,ARS,1,00,si
+T0289,2026-11-05 08:00,C003,Estación Ruta 8,combustible,mastercard,debito,chip,40065.82,ARS,1,00,si
+T0250,2026-11-05 08:09,C001,Supermercado La Esquina,supermercado,mastercard,credito,contactless,4789.48,ARS,6,00,si
+T0216,2026-11-05 08:11,C003,Estación Ruta 8,combustible,mastercard,debito,contactless,8339.05,ARS,1,05,no
+T0351,2026-11-05 09:37,C005,Tienda Online Mundo,ecommerce,visa,debito,ecommerce,1128.01,ARS,1,00,si
+T0348,2026-11-05 09:56,C003,Estación Ruta 8,combustible,visa,credito,chip,16240.28,ARS,1,00,si
+T0099,2026-11-05 11:31,C009,Viajes Sur,turismo,visa,debito,chip,17118.3,ARS,1,14,no
+T0077,2026-11-05 12:23,C007,Electro Hogar,electrodomesticos,visa,debito,contactless,13792.36,ARS,1,00,si
+T0370,2026-11-05 15:45,C006,Café del Puerto,gastronomia,visa,debito,contactless,20391.92,ARS,1,00,si
+T0073,2026-11-05 16:03,C003,Estación Ruta 8,combustible,mastercard,credito,chip,11939.7,ARS,3,00,si
+T0037,2026-11-05 22:04,C001,Supermercado La Esquina,supermercado,cabal,debito,chip,16765.71,ARS,1,00,si
+T0371,2026-11-05 22:04,C001,Supermercado La Esquina,supermercado,mastercard,debito,contactless,10140.21,ARS,1,00,si
+T0040,2026-11-05 22:24,C006,Café del Puerto,gastronomia,visa,debito,qr,23867.29,ARS,1,00,si
+T0199,2026-11-05 23:43,C009,Viajes Sur,turismo,mastercard,debito,ecommerce,2345.05,ARS,1,00,si
+T0221,2026-11-06 02:33,C004,Librería El Faro,libreria,mastercard,credito,ecommerce,8740.56,ARS,6,00,si
+T0398,2026-11-06 03:21,C003,Estación Ruta 8,combustible,mastercard,credito,contactless,29737.42,ARS,3,05,no
+T0396,2026-11-06 03:29,C005,Tienda Online Mundo,ecommerce,amex,credito,ecommerce,7596.63,ARS,1,00,si
+T0378,2026-11-06 08:38,C004,Librería El Faro,libreria,visa,debito,ecommerce,10654.7,ARS,1,00,si
+T0218,2026-11-06 09:07,C005,Tienda Online Mundo,ecommerce,mastercard,credito,ecommerce,5910.62,ARS,12,00,si
+T0432,2026-11-06 09:13,C004,Librería El Faro,libreria,visa,debito,qr,7209.31,ARS,1,00,si
+T0135,2026-11-06 11:03,C009,Viajes Sur,turismo,visa,debito,ecommerce,15333.24,ARS,1,14,no
+T0485,2026-11-06 11:28,C007,Electro Hogar,electrodomesticos,mastercard,debito,contactless,11936.83,ARS,1,00,si
+T0321,2026-11-06 11:52,C007,Electro Hogar,electrodomesticos,mastercard,debito,ecommerce,7142.88,ARS,1,00,si
+T0127,2026-11-06 13:30,C007,Electro Hogar,electrodomesticos,mastercard,credito,chip,11365.54,ARS,1,00,si
+T0326,2026-11-06 13:49,C002,Farmacia Central,farmacia,visa,credito,contactless,7248.93,ARS,1,00,si
+T0034,2026-11-06 19:12,C008,Ropa Andina,indumentaria,visa,credito,contactless,4907.9,ARS,3,00,si
+T0180,2026-11-06 21:44,C002,Farmacia Central,farmacia,mastercard,credito,manual,2577.55,ARS,6,00,si
+T0335,2026-11-06 22:31,C001,Supermercado La Esquina,supermercado,visa,debito,chip,19886.25,ARS,1,00,si
+T0107,2026-11-06 23:32,C002,Farmacia Central,farmacia,mastercard,debito,qr,2297.56,ARS,1,00,si
+T0298,2026-11-07 00:22,C009,Viajes Sur,turismo,visa,debito,ecommerce,34532.33,ARS,1,00,si
+T0299,2026-11-07 01:25,C008,Ropa Andina,indumentaria,visa,credito,chip,5859.22,ARS,3,00,si
+T0319,2026-11-07 01:49,C009,Viajes Sur,turismo,amex,credito,contactless,22346.58,ARS,6,00,si
+T0219,2026-11-07 01:53,C008,Ropa Andina,indumentaria,visa,debito,chip,6053.3,ARS,1,00,si
+T0031,2026-11-07 02:40,C004,Librería El Faro,libreria,visa,debito,contactless,2914.75,ARS,1,00,si
+T0410,2026-11-07 03:03,C002,Farmacia Central,farmacia,visa,credito,ecommerce,6319.47,ARS,6,00,si
+T0113,2026-11-07 04:10,C007,Electro Hogar,electrodomesticos,visa,credito,chip,7990.31,ARS,6,00,si
+T0106,2026-11-07 05:23,C004,Librería El Faro,libreria,visa,credito,contactless,24167.54,ARS,12,00,si
+T0253,2026-11-07 08:51,C002,Farmacia Central,farmacia,mastercard,debito,chip,9071.89,ARS,1,00,si
+T0340,2026-11-07 09:37,C010,Kiosco 24,kiosco,amex,credito,chip,10587.27,ARS,3,00,si
+T0280,2026-11-07 10:24,C010,Kiosco 24,kiosco,mastercard,debito,contactless,5384.7,ARS,1,00,si
+T0101,2026-11-07 12:19,C003,Estación Ruta 8,combustible,visa,credito,chip,10620.21,ARS,6,00,si
+T0131,2026-11-07 12:28,C005,Tienda Online Mundo,ecommerce,mastercard,debito,ecommerce,5930.06,ARS,1,51,no
+T0260,2026-11-07 15:23,C004,Librería El Faro,libreria,visa,debito,contactless,4713.25,ARS,1,00,si
+T0159,2026-11-07 15:31,C006,Café del Puerto,gastronomia,cabal,debito,qr,14102.73,ARS,1,91,no
+T0046,2026-11-07 16:56,C010,Kiosco 24,kiosco,amex,credito,chip,11876.54,ARS,1,00,si
+T0201,2026-11-07 17:24,C004,Librería El Faro,libreria,mastercard,credito,ecommerce,43628.97,ARS,3,00,si
+T0372,2026-11-07 19:45,C008,Ropa Andina,indumentaria,cabal,debito,qr,21161.82,ARS,1,05,no
+T0095,2026-11-07 22:08,C001,Supermercado La Esquina,supermercado,mastercard,debito,chip,38815.57,ARS,1,00,si
+T0242,2026-11-07 22:28,C007,Electro Hogar,electrodomesticos,amex,credito,chip,13559.95,ARS,1,00,si
+T0430,2026-11-07 23:56,C004,Librería El Faro,libreria,visa,credito,qr,16868.5,ARS,1,00,si
+T0306,2026-11-08 01:42,C007,Electro Hogar,electrodomesticos,visa,credito,contactless,4157.6,ARS,1,00,si
+T0401,2026-11-08 03:24,C008,Ropa Andina,indumentaria,mastercard,debito,chip,9857.52,ARS,1,00,si
+T0322,2026-11-08 04:09,C009,Viajes Sur,turismo,mastercard,debito,contactless,5125.26,ARS,1,00,si
+T0157,2026-11-08 07:06,C008,Ropa Andina,indumentaria,mastercard,credito,qr,8359.72,ARS,1,00,si
+T0422,2026-11-08 07:46,C003,Estación Ruta 8,combustible,mastercard,credito,manual,6145.01,ARS,1,00,si
+T0455,2026-11-08 07:59,C008,Ropa Andina,indumentaria,mastercard,debito,contactless,1290.04,ARS,1,00,si
+T0033,2026-11-08 08:29,C004,Librería El Faro,libreria,amex,credito,ecommerce,5834.16,ARS,1,00,si
+T0024,2026-11-08 11:49,C009,Viajes Sur,turismo,cabal,credito,ecommerce,3569.29,ARS,1,00,si
+T0447,2026-11-08 13:08,C005,Tienda Online Mundo,ecommerce,visa,credito,ecommerce,8192.89,ARS,6,00,si
+T0309,2026-11-08 14:22,C003,Estación Ruta 8,combustible,visa,debito,ecommerce,46100.67,ARS,1,00,si
+T0384,2026-11-08 14:25,C004,Librería El Faro,libreria,amex,credito,chip,2054.35,ARS,1,00,si
+T0497,2026-11-08 14:45,C007,Electro Hogar,electrodomesticos,visa,debito,chip,8650.18,ARS,1,00,si
+T0060,2026-11-08 15:16,C003,Estación Ruta 8,combustible,mastercard,credito,chip,1619.82,ARS,1,00,si
+T0441,2026-11-08 16:11,C008,Ropa Andina,indumentaria,mastercard,credito,chip,5767.38,ARS,3,00,si
+T0119,2026-11-08 22:19,C002,Farmacia Central,farmacia,visa,credito,ecommerce,26997.3,ARS,1,00,si
+T0118,2026-11-08 22:35,C009,Viajes Sur,turismo,visa,credito,chip,4021.37,ARS,1,00,si
+T0083,2026-11-08 23:21,C010,Kiosco 24,kiosco,visa,credito,chip,12144.08,ARS,1,14,no
+T0411,2026-11-09 01:33,C008,Ropa Andina,indumentaria,mastercard,debito,chip,7634.6,ARS,1,05,no
+T0365,2026-11-09 01:58,C006,Café del Puerto,gastronomia,mastercard,credito,ecommerce,3408.39,ARS,3,00,si
+T0130,2026-11-09 05:03,C010,Kiosco 24,kiosco,visa,credito,chip,19600.74,ARS,1,00,si
+T0339,2026-11-09 06:52,C003,Estación Ruta 8,combustible,visa,debito,chip,23723.38,ARS,1,05,no
+T0022,2026-11-09 08:25,C002,Farmacia Central,farmacia,mastercard,credito,chip,3090.68,ARS,3,00,si
+T0234,2026-11-09 08:50,C006,Café del Puerto,gastronomia,mastercard,debito,qr,6471.75,ARS,1,00,si
+T0071,2026-11-09 10:13,C005,Tienda Online Mundo,ecommerce,visa,credito,ecommerce,4451.55,ARS,6,00,si
+T0212,2026-11-09 11:30,C010,Kiosco 24,kiosco,mastercard,credito,chip,33337.4,ARS,3,51,no
+T0151,2026-11-09 17:43,C002,Farmacia Central,farmacia,visa,debito,contactless,2537.45,ARS,1,00,si
+T0005,2026-11-09 18:01,C009,Viajes Sur,turismo,cabal,credito,chip,35250.65,ARS,6,00,si
+T0215,2026-11-09 18:59,C004,Librería El Faro,libreria,visa,debito,ecommerce,5451.36,ARS,1,00,si
+T0489,2026-11-09 22:09,C003,Estación Ruta 8,combustible,mastercard,credito,manual,26191.5,ARS,3,00,si
+T0317,2026-11-10 08:07,C007,Electro Hogar,electrodomesticos,mastercard,credito,chip,72756.76,ARS,1,91,no
+T0276,2026-11-10 08:46,C001,Supermercado La Esquina,supermercado,amex,credito,ecommerce,7176.78,ARS,1,00,si
+T0481,2026-11-10 09:51,C004,Librería El Faro,libreria,visa,credito,qr,1155.84,ARS,1,00,si
+T0405,2026-11-10 09:56,C001,Supermercado La Esquina,supermercado,visa,credito,chip,69367.17,ARS,6,05,no
+T0265,2026-11-10 12:59,C006,Café del Puerto,gastronomia,mastercard,credito,chip,50454.55,ARS,3,00,si
+T0453,2026-11-10 15:01,C010,Kiosco 24,kiosco,amex,credito,chip,3120.77,ARS,1,00,si
+T0238,2026-11-10 15:21,C004,Librería El Faro,libreria,mastercard,credito,ecommerce,20957.21,ARS,1,00,si
+T0445,2026-11-10 16:23,C002,Farmacia Central,farmacia,amex,credito,qr,28960.34,ARS,6,00,si
+T0124,2026-11-10 18:51,C010,Kiosco 24,kiosco,mastercard,credito,contactless,24849.82,ARS,12,05,no
+T0191,2026-11-10 18:59,C008,Ropa Andina,indumentaria,visa,credito,contactless,5782.38,ARS,1,00,si
+T0002,2026-11-11 00:46,C002,Farmacia Central,farmacia,mastercard,credito,chip,28022.75,ARS,3,00,si
+T0470,2026-11-11 02:13,C001,Supermercado La Esquina,supermercado,amex,credito,ecommerce,9784.91,ARS,1,00,si
+T0179,2026-11-11 04:55,C005,Tienda Online Mundo,ecommerce,amex,credito,ecommerce,25464.77,ARS,6,05,no
+T0018,2026-11-11 05:25,C004,Librería El Faro,libreria,visa,debito,ecommerce,8385.86,ARS,1,00,si
+T0420,2026-11-11 06:21,C001,Supermercado La Esquina,supermercado,visa,debito,qr,24594.45,ARS,1,91,no
+T0248,2026-11-11 06:41,C005,Tienda Online Mundo,ecommerce,mastercard,credito,ecommerce,5593.69,ARS,12,00,si
+T0297,2026-11-11 07:03,C005,Tienda Online Mundo,ecommerce,mastercard,credito,ecommerce,4754.32,ARS,6,00,si
+T0038,2026-11-11 08:35,C007,Electro Hogar,electrodomesticos,amex,credito,qr,22166.34,ARS,1,00,si
+T0318,2026-11-11 12:49,C009,Viajes Sur,turismo,visa,credito,manual,3456.8,ARS,1,91,no
+T0209,2026-11-11 14:19,C003,Estación Ruta 8,combustible,mastercard,credito,chip,15082.35,ARS,12,00,si
+T0154,2026-11-11 15:35,C001,Supermercado La Esquina,supermercado,mastercard,credito,contactless,17435.21,ARS,3,91,no
+T0359,2026-11-11 19:29,C003,Estación Ruta 8,combustible,mastercard,debito,contactless,22020.52,ARS,1,00,si
+T0019,2026-11-11 19:57,C002,Farmacia Central,farmacia,mastercard,credito,chip,2439.19,ARS,6,00,si
+T0229,2026-11-11 22:52,C003,Estación Ruta 8,combustible,cabal,credito,chip,178443.2,ARS,1,00,si
+T0266,2026-11-12 00:21,C008,Ropa Andina,indumentaria,amex,credito,ecommerce,11438.35,ARS,1,00,si
+T0027,2026-11-12 04:55,C010,Kiosco 24,kiosco,cabal,credito,contactless,479.89,ARS,6,00,si
+T0261,2026-11-12 05:20,C002,Farmacia Central,farmacia,visa,debito,chip,3071.94,ARS,1,00,si
+T0400,2026-11-12 07:30,C010,Kiosco 24,kiosco,cabal,debito,chip,11587.13,ARS,1,00,si
+T0290,2026-11-12 08:42,C003,Estación Ruta 8,combustible,mastercard,credito,manual,16667.08,ARS,1,14,no
+T0164,2026-11-12 13:03,C009,Viajes Sur,turismo,visa,credito,manual,7040.08,ARS,1,00,si
+T0028,2026-11-12 20:49,C010,Kiosco 24,kiosco,mastercard,debito,contactless,9544.14,ARS,1,00,si
+T0465,2026-11-12 21:24,C004,Librería El Faro,libreria,visa,debito,ecommerce,5967.73,ARS,1,00,si
+T0176,2026-11-12 21:55,C006,Café del Puerto,gastronomia,mastercard,credito,contactless,11523.11,ARS,1,91,no
+T0392,2026-11-13 00:29,C009,Viajes Sur,turismo,mastercard,debito,chip,308.84,ARS,1,00,si
+T0110,2026-11-13 00:51,C002,Farmacia Central,farmacia,visa,credito,contactless,2697.07,ARS,1,05,no
+T0012,2026-11-13 03:26,C010,Kiosco 24,kiosco,visa,debito,chip,15886.71,ARS,1,00,si
+T0361,2026-11-13 06:16,C002,Farmacia Central,farmacia,visa,debito,manual,4627.06,ARS,1,91,no
+T0388,2026-11-13 06:53,C005,Tienda Online Mundo,ecommerce,mastercard,credito,ecommerce,6967.46,ARS,6,00,si
+T0208,2026-11-13 08:40,C005,Tienda Online Mundo,ecommerce,mastercard,credito,ecommerce,21766.7,ARS,12,00,si
+T0214,2026-11-13 10:00,C008,Ropa Andina,indumentaria,mastercard,debito,manual,2285.31,ARS,1,51,no
+T0055,2026-11-13 10:07,C007,Electro Hogar,electrodomesticos,cabal,debito,qr,30746.16,ARS,1,00,si
+T0090,2026-11-13 10:39,C001,Supermercado La Esquina,supermercado,visa,credito,contactless,8023.79,ARS,6,00,si
+T0364,2026-11-13 11:15,C001,Supermercado La Esquina,supermercado,amex,credito,chip,2427.37,ARS,1,00,si
+T0295,2026-11-13 11:18,C006,Café del Puerto,gastronomia,visa,debito,contactless,540.91,ARS,1,00,si
+T0184,2026-11-13 11:46,C003,Estación Ruta 8,combustible,cabal,credito,chip,2509.01,ARS,6,00,si
+T0172,2026-11-13 11:53,C003,Estación Ruta 8,combustible,visa,credito,ecommerce,50684.74,ARS,3,00,si
+T0483,2026-11-13 12:04,C001,Supermercado La Esquina,supermercado,mastercard,credito,ecommerce,5867.74,ARS,6,05,no
+T0246,2026-11-13 12:05,C004,Librería El Faro,libreria,visa,debito,contactless,6941.77,ARS,1,00,si
+T0003,2026-11-13 15:30,C008,Ropa Andina,indumentaria,amex,credito,contactless,46074.99,ARS,1,00,si
+T0129,2026-11-13 16:16,C009,Viajes Sur,turismo,mastercard,credito,chip,4539.28,ARS,1,05,no
+T0067,2026-11-13 17:27,C006,Café del Puerto,gastronomia,amex,credito,chip,704.26,ARS,1,00,si
+T0155,2026-11-13 19:46,C009,Viajes Sur,turismo,cabal,debito,qr,10056.32,ARS,1,91,no
+T0147,2026-11-13 20:59,C003,Estación Ruta 8,combustible,mastercard,debito,chip,10895.86,ARS,1,00,si
+T0463,2026-11-13 21:24,C006,Café del Puerto,gastronomia,mastercard,credito,contactless,1341.28,ARS,1,00,si
+T0294,2026-11-13 21:45,C008,Ropa Andina,indumentaria,mastercard,credito,contactless,24414.01,ARS,1,00,si
+T0499,2026-11-13 22:23,C009,Viajes Sur,turismo,visa,debito,ecommerce,6340.97,ARS,1,00,si
+T0213,2026-11-13 22:49,C005,Tienda Online Mundo,ecommerce,amex,credito,ecommerce,9233.6,ARS,1,00,si
+T0366,2026-11-13 23:22,C008,Ropa Andina,indumentaria,visa,credito,contactless,700.66,ARS,1,05,no
+T0192,2026-11-14 00:06,C010,Kiosco 24,kiosco,visa,debito,contactless,48827.36,ARS,1,00,si
+T0105,2026-11-14 00:36,C001,Supermercado La Esquina,supermercado,mastercard,debito,manual,100321.32,ARS,1,00,si
+T0471,2026-11-14 00:54,C006,Café del Puerto,gastronomia,visa,debito,chip,4935.77,ARS,1,54,no
+T0417,2026-11-14 01:03,C001,Supermercado La Esquina,supermercado,visa,credito,contactless,2870.67,ARS,1,00,si
+T0102,2026-11-14 02:10,C004,Librería El Faro,libreria,visa,debito,contactless,29136.4,ARS,1,00,si
+T0419,2026-11-14 02:10,C008,Ropa Andina,indumentaria,amex,credito,chip,9300.92,ARS,12,00,si
+T0078,2026-11-14 02:41,C004,Librería El Faro,libreria,visa,credito,contactless,10168.73,ARS,1,00,si
+T0161,2026-11-14 02:41,C001,Supermercado La Esquina,supermercado,amex,credito,chip,18499.63,ARS,1,00,si
+T0284,2026-11-14 03:18,C007,Electro Hogar,electrodomesticos,visa,credito,ecommerce,4954.91,ARS,6,00,si
+T0414,2026-11-14 05:23,C009,Viajes Sur,turismo,mastercard,debito,chip,2068.7,ARS,1,00,si
+T0338,2026-11-14 09:41,C006,Café del Puerto,gastronomia,cabal,debito,chip,3628.36,ARS,1,00,si
+T0104,2026-11-14 10:28,C004,Librería El Faro,libreria,amex,credito,manual,5898.85,ARS,1,00,si
+T0279,2026-11-14 12:53,C007,Electro Hogar,electrodomesticos,visa,debito,contactless,50545.57,ARS,1,00,si
+T0054,2026-11-14 14:09,C007,Electro Hogar,electrodomesticos,amex,credito,chip,10386.55,ARS,1,00,si
+T0042,2026-11-14 16:01,C007,Electro Hogar,electrodomesticos,cabal,credito,qr,5299.79,ARS,1,91,no
+T0103,2026-11-14 17:59,C009,Viajes Sur,turismo,visa,debito,chip,14780.82,ARS,1,14,no
+T0112,2026-11-14 18:04,C010,Kiosco 24,kiosco,mastercard,credito,qr,12501.35,ARS,12,00,si
+T0075,2026-11-14 19:52,C002,Farmacia Central,farmacia,visa,credito,ecommerce,11814.4,ARS,6,00,si
+T0183,2026-11-14 20:11,C010,Kiosco 24,kiosco,cabal,debito,chip,26363.39,ARS,1,00,si
+T0015,2026-11-14 23:53,C003,Estación Ruta 8,combustible,mastercard,credito,contactless,7926.69,ARS,1,00,si
+T0149,2026-11-15 02:51,C007,Electro Hogar,electrodomesticos,mastercard,credito,chip,9559.81,ARS,1,00,si
+T0139,2026-11-15 02:54,C002,Farmacia Central,farmacia,visa,debito,contactless,8673.55,ARS,1,00,si
+T0272,2026-11-15 04:40,C003,Estación Ruta 8,combustible,visa,credito,chip,66589.67,ARS,1,00,si
+T0125,2026-11-15 05:23,C007,Electro Hogar,electrodomesticos,visa,debito,contactless,4261.91,ARS,1,05,no
+T0393,2026-11-15 05:33,C008,Ropa Andina,indumentaria,amex,credito,chip,20837.79,ARS,12,51,no
+T0241,2026-11-15 05:47,C009,Viajes Sur,turismo,mastercard,debito,qr,5502.7,ARS,1,00,si
+T0263,2026-11-15 07:10,C006,Café del Puerto,gastronomia,visa,credito,contactless,14488.16,ARS,3,00,si
+T0301,2026-11-15 07:31,C010,Kiosco 24,kiosco,amex,credito,ecommerce,10399.07,ARS,3,00,si
+T0086,2026-11-15 07:32,C005,Tienda Online Mundo,ecommerce,mastercard,debito,ecommerce,9486.66,ARS,1,00,si
+T0320,2026-11-15 08:04,C007,Electro Hogar,electrodomesticos,mastercard,debito,chip,3312.94,ARS,1,00,si
+T0142,2026-11-15 09:18,C008,Ropa Andina,indumentaria,amex,credito,ecommerce,27812.99,ARS,12,00,si
+T0029,2026-11-15 09:20,C004,Librería El Faro,libreria,visa,debito,ecommerce,12342.07,ARS,1,00,si
+T0424,2026-11-15 11:11,C010,Kiosco 24,kiosco,cabal,debito,chip,2624.68,ARS,1,00,si
+T0373,2026-11-15 13:04,C009,Viajes Sur,turismo,amex,credito,ecommerce,29640.34,ARS,12,00,si
+T0427,2026-11-15 14:32,C001,Supermercado La Esquina,supermercado,visa,credito,chip,13559.49,ARS,1,51,no
+T0122,2026-11-15 15:49,C001,Supermercado La Esquina,supermercado,mastercard,debito,chip,3099.03,ARS,1,00,si
+T0082,2026-11-15 16:03,C005,Tienda Online Mundo,ecommerce,mastercard,debito,ecommerce,37085.13,ARS,1,00,si
+T0423,2026-11-15 16:23,C010,Kiosco 24,kiosco,visa,debito,ecommerce,4024.91,ARS,1,00,si
+T0277,2026-11-15 20:03,C005,Tienda Online Mundo,ecommerce,mastercard,credito,ecommerce,24574.47,ARS,1,00,si
+T0314,2026-11-15 21:29,C006,Café del Puerto,gastronomia,mastercard,credito,chip,7454.43,ARS,1,00,si
+T0217,2026-11-16 00:02,C003,Estación Ruta 8,combustible,mastercard,credito,manual,5647.65,ARS,1,00,si
+T0402,2026-11-16 01:25,C009,Viajes Sur,turismo,amex,credito,ecommerce,1930.06,ARS,1,05,no
+T0274,2026-11-16 01:31,C002,Farmacia Central,farmacia,visa,credito,chip,4759.22,ARS,1,00,si
+T0442,2026-11-16 02:09,C001,Supermercado La Esquina,supermercado,mastercard,debito,chip,3818.79,ARS,1,00,si
+T0093,2026-11-16 03:06,C005,Tienda Online Mundo,ecommerce,mastercard,debito,ecommerce,6782.97,ARS,1,05,no
+T0165,2026-11-16 03:11,C001,Supermercado La Esquina,supermercado,visa,credito,contactless,21224.91,ARS,12,00,si
+T0492,2026-11-16 05:32,C002,Farmacia Central,farmacia,visa,debito,ecommerce,12148.39,ARS,1,00,si
+T0341,2026-11-16 06:43,C006,Café del Puerto,gastronomia,visa,debito,ecommerce,21879.83,ARS,1,00,si
+T0198,2026-11-16 07:24,C003,Estación Ruta 8,combustible,mastercard,credito,chip,28847.34,ARS,6,00,si
+T0409,2026-11-16 09:06,C002,Farmacia Central,farmacia,visa,credito,chip,5776.73,ARS,1,54,no
+T0109,2026-11-16 09:58,C009,Viajes Sur,turismo,visa,credito,contactless,23742.02,ARS,1,00,si
+T0132,2026-11-16 12:20,C010,Kiosco 24,kiosco,visa,credito,ecommerce,8811.65,ARS,3,00,si
+T0407,2026-11-16 12:51,C008,Ropa Andina,indumentaria,visa,debito,ecommerce,14351.75,ARS,1,00,si
+T0032,2026-11-16 14:31,C005,Tienda Online Mundo,ecommerce,visa,credito,ecommerce,3558.29,ARS,1,00,si
+T0437,2026-11-16 15:34,C009,Viajes Sur,turismo,visa,debito,chip,24411.93,ARS,1,00,si
+T0228,2026-11-16 18:05,C001,Supermercado La Esquina,supermercado,mastercard,debito,manual,16936.05,ARS,1,00,si
+T0475,2026-11-16 20:12,C001,Supermercado La Esquina,supermercado,visa,credito,ecommerce,19534.28,ARS,6,00,si
+T0140,2026-11-16 23:29,C006,Café del Puerto,gastronomia,mastercard,credito,chip,2098.15,ARS,1,00,si
+T0415,2026-11-17 00:44,C006,Café del Puerto,gastronomia,visa,credito,qr,13252.48,ARS,1,00,si
+T0479,2026-11-17 01:40,C001,Supermercado La Esquina,supermercado,visa,debito,contactless,4117.12,ARS,1,00,si
+T0480,2026-11-17 02:09,C009,Viajes Sur,turismo,mastercard,debito,contactless,33317.91,ARS,1,00,si
+T0035,2026-11-17 02:18,C001,Supermercado La Esquina,supermercado,amex,credito,chip,4176.6,ARS,1,00,si
+T0136,2026-11-17 02:50,C001,Supermercado La Esquina,supermercado,visa,credito,contactless,16304.14,ARS,12,00,si
+T0247,2026-11-17 03:08,C009,Viajes Sur,turismo,visa,debito,manual,2654.33,ARS,1,00,si
+T0377,2026-11-17 04:03,C003,Estación Ruta 8,combustible,mastercard,credito,ecommerce,58908.1,ARS,1,54,no
+T0323,2026-11-17 04:33,C005,Tienda Online Mundo,ecommerce,amex,credito,ecommerce,5854.26,ARS,1,00,si
+T0394,2026-11-17 06:30,C007,Electro Hogar,electrodomesticos,visa,credito,ecommerce,1396.41,ARS,1,00,si
+T0433,2026-11-17 06:42,C009,Viajes Sur,turismo,mastercard,credito,chip,13239.85,ARS,1,00,si
+T0418,2026-11-17 07:46,C005,Tienda Online Mundo,ecommerce,visa,credito,ecommerce,1946.38,ARS,1,00,si
+T0240,2026-11-17 08:49,C004,Librería El Faro,libreria,mastercard,debito,contactless,11718.43,ARS,1,00,si
+T0072,2026-11-17 10:10,C004,Librería El Faro,libreria,mastercard,debito,chip,18230.34,ARS,1,14,no
+T0138,2026-11-17 11:14,C007,Electro Hogar,electrodomesticos,visa,debito,chip,33600.04,ARS,1,00,si
+T0120,2026-11-17 11:26,C005,Tienda Online Mundo,ecommerce,visa,debito,ecommerce,18118.04,ARS,1,00,si
+T0115,2026-11-17 12:08,C007,Electro Hogar,electrodomesticos,visa,debito,qr,7156.66,ARS,1,00,si
+T0006,2026-11-17 14:29,C002,Farmacia Central,farmacia,visa,debito,chip,5562.28,ARS,1,14,no
+T0108,2026-11-17 15:36,C002,Farmacia Central,farmacia,visa,debito,qr,2058.92,ARS,1,00,si
+T0487,2026-11-17 15:41,C005,Tienda Online Mundo,ecommerce,visa,debito,ecommerce,7136.3,ARS,1,00,si
+T0169,2026-11-17 17:14,C007,Electro Hogar,electrodomesticos,amex,credito,ecommerce,40664.98,ARS,3,00,si
+T0325,2026-11-17 22:35,C004,Librería El Faro,libreria,visa,credito,chip,4473.2,ARS,3,00,si
+T0014,2026-11-18 00:24,C003,Estación Ruta 8,combustible,visa,debito,contactless,8237.15,ARS,1,05,no
+T0369,2026-11-18 03:12,C003,Estación Ruta 8,combustible,visa,debito,contactless,13302.07,ARS,1,00,si
+T0477,2026-11-18 03:52,C009,Viajes Sur,turismo,cabal,debito,chip,12334.32,ARS,1,51,no
+T0459,2026-11-18 05:06,C005,Tienda Online Mundo,ecommerce,visa,debito,ecommerce,9680.31,ARS,1,51,no
+T0066,2026-11-18 05:57,C005,Tienda Online Mundo,ecommerce,visa,credito,ecommerce,3565.72,ARS,6,05,no
+T0043,2026-11-18 06:07,C009,Viajes Sur,turismo,visa,debito,chip,9095.22,ARS,1,00,si
+T0262,2026-11-18 06:56,C008,Ropa Andina,indumentaria,visa,credito,contactless,1997.79,ARS,6,00,si
+T0255,2026-11-18 07:08,C006,Café del Puerto,gastronomia,visa,debito,chip,5625.04,ARS,1,00,si
+T0462,2026-11-18 08:24,C007,Electro Hogar,electrodomesticos,visa,credito,contactless,1119.65,ARS,3,00,si
+T0379,2026-11-18 08:53,C008,Ropa Andina,indumentaria,mastercard,credito,chip,4467.79,ARS,12,00,si
+T0342,2026-11-18 13:32,C008,Ropa Andina,indumentaria,visa,credito,chip,47152.39,ARS,1,00,si
+T0352,2026-11-18 14:49,C002,Farmacia Central,farmacia,amex,credito,ecommerce,14321.76,ARS,1,00,si
+T0256,2026-11-18 17:34,C002,Farmacia Central,farmacia,visa,credito,ecommerce,21849.03,ARS,12,00,si
+T0264,2026-11-18 21:11,C003,Estación Ruta 8,combustible,cabal,debito,manual,5350.63,ARS,1,00,si
+T0195,2026-11-18 22:14,C005,Tienda Online Mundo,ecommerce,amex,credito,ecommerce,10083.21,ARS,1,00,si
+T0206,2026-11-18 22:56,C006,Café del Puerto,gastronomia,mastercard,debito,contactless,10677.98,ARS,1,00,si
+T0353,2026-11-18 23:13,C009,Viajes Sur,turismo,mastercard,debito,contactless,4243.67,ARS,1,00,si
+T0275,2026-11-19 00:04,C009,Viajes Sur,turismo,mastercard,debito,contactless,1685.88,ARS,1,00,si
+T0239,2026-11-19 01:13,C004,Librería El Faro,libreria,visa,debito,manual,25157.36,ARS,1,51,no
+T0254,2026-11-19 01:18,C002,Farmacia Central,farmacia,cabal,credito,qr,12929.23,ARS,6,91,no
+T0498,2026-11-19 01:38,C003,Estación Ruta 8,combustible,visa,credito,qr,34155.2,ARS,1,00,si
+T0097,2026-11-19 02:09,C008,Ropa Andina,indumentaria,visa,credito,chip,15632.62,ARS,6,00,si
+T0467,2026-11-19 02:51,C009,Viajes Sur,turismo,visa,debito,contactless,4885.84,ARS,1,00,si
+T0252,2026-11-19 03:02,C001,Supermercado La Esquina,supermercado,amex,credito,chip,4505.16,ARS,12,00,si
+T0491,2026-11-19 03:09,C009,Viajes Sur,turismo,visa,debito,contactless,10369.93,ARS,1,00,si
+T0081,2026-11-19 07:38,C003,Estación Ruta 8,combustible,mastercard,debito,ecommerce,7501.33,ARS,1,00,si
+T0358,2026-11-19 08:09,C006,Café del Puerto,gastronomia,visa,debito,qr,7662.87,ARS,1,00,si
+T0069,2026-11-19 09:42,C009,Viajes Sur,turismo,mastercard,debito,ecommerce,2506.26,ARS,1,00,si
+T0495,2026-11-19 10:07,C008,Ropa Andina,indumentaria,visa,debito,qr,5733.25,ARS,1,00,si
+T0187,2026-11-19 11:33,C010,Kiosco 24,kiosco,mastercard,debito,contactless,5168.75,ARS,1,00,si
+T0210,2026-11-19 12:27,C001,Supermercado La Esquina,supermercado,visa,debito,chip,27401.35,ARS,1,00,si
+T0020,2026-11-19 12:37,C005,Tienda Online Mundo,ecommerce,mastercard,credito,ecommerce,9630.7,ARS,3,00,si
+T0408,2026-11-19 14:58,C006,Café del Puerto,gastronomia,cabal,debito,qr,30988.7,ARS,1,91,no
+T0181,2026-11-19 15:12,C010,Kiosco 24,kiosco,visa,debito,qr,17883.56,ARS,1,14,no
+T0202,2026-11-19 16:14,C004,Librería El Faro,libreria,cabal,credito,chip,6391.02,ARS,1,00,si
+T0094,2026-11-19 16:40,C009,Viajes Sur,turismo,visa,debito,ecommerce,2009.54,ARS,1,05,no
+T0300,2026-11-19 17:41,C003,Estación Ruta 8,combustible,mastercard,credito,chip,22606.57,ARS,1,00,si
+T0328,2026-11-19 18:00,C003,Estación Ruta 8,combustible,cabal,debito,contactless,4364.71,ARS,1,00,si
+T0036,2026-11-19 18:20,C009,Viajes Sur,turismo,visa,credito,qr,4725.52,ARS,1,51,no
+T0186,2026-11-19 23:01,C006,Café del Puerto,gastronomia,mastercard,credito,ecommerce,4858.16,ARS,6,00,si
+T0356,2026-11-20 02:18,C007,Electro Hogar,electrodomesticos,mastercard,debito,contactless,18650.7,ARS,1,00,si
+T0011,2026-11-20 05:06,C010,Kiosco 24,kiosco,visa,credito,contactless,1342.81,ARS,12,00,si
+T0416,2026-11-20 05:21,C009,Viajes Sur,turismo,mastercard,debito,contactless,34533.05,ARS,1,00,si
+T0171,2026-11-20 09:25,C005,Tienda Online Mundo,ecommerce,visa,credito,ecommerce,4303.87,ARS,12,00,si
+T0327,2026-11-20 10:01,C001,Supermercado La Esquina,supermercado,visa,debito,qr,6730.44,ARS,1,05,no
+T0063,2026-11-20 11:54,C004,Librería El Faro,libreria,mastercard,credito,chip,9117.52,ARS,6,00,si
+T0010,2026-11-20 11:57,C008,Ropa Andina,indumentaria,cabal,debito,qr,10554.52,ARS,1,00,si
+T0100,2026-11-20 14:25,C002,Farmacia Central,farmacia,mastercard,credito,contactless,16629.99,ARS,1,00,si
+T0385,2026-11-20 17:40,C002,Farmacia Central,farmacia,visa,debito,ecommerce,8717.94,ARS,1,00,si
+T0354,2026-11-20 19:33,C001,Supermercado La Esquina,supermercado,cabal,credito,contactless,2664.73,ARS,12,00,si
+T0168,2026-11-20 21:16,C008,Ropa Andina,indumentaria,mastercard,credito,chip,11702.93,ARS,1,00,si
+T0153,2026-11-20 22:03,C003,Estación Ruta 8,combustible,visa,credito,contactless,92550.48,ARS,1,05,no
+T0397,2026-11-20 22:35,C003,Estación Ruta 8,combustible,visa,credito,ecommerce,31687.88,ARS,6,00,si
+T0286,2026-11-20 23:34,C008,Ropa Andina,indumentaria,cabal,credito,contactless,2728.31,ARS,1,00,si
+T0133,2026-11-21 02:49,C003,Estación Ruta 8,combustible,mastercard,credito,contactless,6840.16,ARS,6,51,no
+T0207,2026-11-21 03:11,C006,Café del Puerto,gastronomia,amex,credito,manual,2265.39,ARS,1,00,si
+T0050,2026-11-21 07:03,C006,Café del Puerto,gastronomia,amex,credito,manual,17319.7,ARS,6,00,si
+T0236,2026-11-21 11:17,C007,Electro Hogar,electrodomesticos,mastercard,credito,manual,4326.1,ARS,1,00,si
+T0177,2026-11-21 13:45,C005,Tienda Online Mundo,ecommerce,mastercard,credito,ecommerce,7964.85,ARS,1,14,no
+T0070,2026-11-21 15:36,C004,Librería El Faro,libreria,mastercard,debito,chip,9259.08,ARS,1,00,si
+T0057,2026-11-21 16:39,C002,Farmacia Central,farmacia,visa,debito,contactless,4395.34,ARS,1,00,si
+T0395,2026-11-21 18:39,C008,Ropa Andina,indumentaria,visa,credito,manual,5976.13,ARS,3,00,si
+T0380,2026-11-21 19:47,C009,Viajes Sur,turismo,visa,credito,chip,3393.96,ARS,6,00,si
+T0403,2026-11-21 21:27,C005,Tienda Online Mundo,ecommerce,visa,credito,ecommerce,2595.8,ARS,1,00,si
+T0004,2026-11-21 21:48,C003,Estación Ruta 8,combustible,mastercard,credito,chip,20386.08,ARS,12,00,si
+T0203,2026-11-21 22:04,C009,Viajes Sur,turismo,cabal,credito,ecommerce,7634.69,ARS,1,00,si
+T0315,2026-11-22 02:43,C002,Farmacia Central,farmacia,visa,credito,contactless,52795.14,ARS,1,00,si
+T0350,2026-11-22 03:58,C009,Viajes Sur,turismo,visa,debito,contactless,7141.87,ARS,1,00,si
+T0053,2026-11-22 04:54,C003,Estación Ruta 8,combustible,visa,credito,chip,2294.0,ARS,6,00,si
+T0449,2026-11-22 09:00,C004,Librería El Faro,libreria,visa,credito,chip,9387.47,ARS,3,00,si
+T0058,2026-11-22 09:42,C006,Café del Puerto,gastronomia,amex,credito,chip,30889.91,ARS,1,00,si
+T0376,2026-11-22 10:13,C006,Café del Puerto,gastronomia,amex,credito,contactless,17832.18,ARS,1,05,no
+T0375,2026-11-22 15:37,C010,Kiosco 24,kiosco,mastercard,credito,ecommerce,26027.73,ARS,12,00,si
+T0249,2026-11-22 15:55,C005,Tienda Online Mundo,ecommerce,mastercard,credito,ecommerce,2634.79,ARS,6,00,si
+T0500,2026-11-22 16:05,C008,Ropa Andina,indumentaria,visa,credito,contactless,60438.83,ARS,1,00,si
+T0074,2026-11-22 17:48,C001,Supermercado La Esquina,supermercado,mastercard,debito,contactless,23583.34,ARS,1,00,si
+T0454,2026-11-22 21:56,C003,Estación Ruta 8,combustible,visa,credito,chip,6511.31,ARS,1,00,si
+T0457,2026-11-22 22:06,C010,Kiosco 24,kiosco,amex,credito,contactless,2355.15,ARS,3,00,si
+T0452,2026-11-22 22:35,C005,Tienda Online Mundo,ecommerce,visa,credito,ecommerce,1202.62,ARS,3,00,si
+T0440,2026-11-23 02:41,C008,Ropa Andina,indumentaria,visa,credito,manual,63117.97,ARS,1,00,si
+T0134,2026-11-23 03:31,C007,Electro Hogar,electrodomesticos,mastercard,credito,chip,1017.93,ARS,6,00,si
+T0337,2026-11-23 04:09,C006,Café del Puerto,gastronomia,mastercard,credito,ecommerce,16446.02,ARS,12,00,si
+T0494,2026-11-23 04:28,C004,Librería El Faro,libreria,mastercard,credito,contactless,4686.8,ARS,6,91,no
+T0448,2026-11-23 04:38,C009,Viajes Sur,turismo,visa,credito,chip,7753.22,ARS,1,00,si
+T0098,2026-11-23 04:58,C002,Farmacia Central,farmacia,amex,credito,qr,5995.49,ARS,12,05,no
+T0068,2026-11-23 05:39,C010,Kiosco 24,kiosco,visa,credito,ecommerce,4029.44,ARS,3,00,si
+T0243,2026-11-23 05:42,C004,Librería El Faro,libreria,visa,credito,chip,18799.84,ARS,1,00,si
+T0205,2026-11-23 06:07,C005,Tienda Online Mundo,ecommerce,visa,debito,ecommerce,25204.86,ARS,1,00,si
+T0347,2026-11-23 08:14,C005,Tienda Online Mundo,ecommerce,mastercard,debito,ecommerce,1333.82,ARS,1,00,si
+T0360,2026-11-23 08:58,C001,Supermercado La Esquina,supermercado,cabal,debito,ecommerce,5067.07,ARS,1,00,si
+T0084,2026-11-23 09:05,C008,Ropa Andina,indumentaria,visa,debito,contactless,12098.29,ARS,1,00,si
+T0283,2026-11-23 09:05,C008,Ropa Andina,indumentaria,amex,credito,chip,8254.16,ARS,12,91,no
+T0047,2026-11-23 11:59,C001,Supermercado La Esquina,supermercado,cabal,credito,chip,12847.49,ARS,3,00,si
+T0303,2026-11-23 12:32,C005,Tienda Online Mundo,ecommerce,visa,credito,ecommerce,5591.49,ARS,1,00,si
+T0085,2026-11-23 13:11,C002,Farmacia Central,farmacia,visa,debito,contactless,20245.82,ARS,1,00,si
+T0390,2026-11-23 14:09,C004,Librería El Faro,libreria,mastercard,credito,contactless,6738.64,ARS,6,00,si
+T0389,2026-11-23 15:39,C010,Kiosco 24,kiosco,visa,credito,contactless,10737.47,ARS,1,00,si
+T0162,2026-11-23 17:56,C004,Librería El Faro,libreria,visa,debito,chip,10145.69,ARS,1,00,si
+T0196,2026-11-23 18:13,C006,Café del Puerto,gastronomia,visa,debito,ecommerce,2830.65,ARS,1,00,si
+T0271,2026-11-23 18:38,C009,Viajes Sur,turismo,mastercard,debito,contactless,6649.23,ARS,1,00,si
+T0013,2026-11-23 18:46,C006,Café del Puerto,gastronomia,visa,debito,chip,31545.38,ARS,1,00,si
+T0305,2026-11-23 19:16,C003,Estación Ruta 8,combustible,cabal,credito,qr,22156.12,ARS,12,91,no
+T0158,2026-11-23 20:19,C005,Tienda Online Mundo,ecommerce,visa,credito,ecommerce,28628.21,ARS,3,05,no
+T0412,2026-11-23 22:37,C010,Kiosco 24,kiosco,amex,credito,chip,16093.18,ARS,1,00,si
+T0146,2026-11-23 23:06,C008,Ropa Andina,indumentaria,cabal,debito,contactless,3164.81,ARS,1,00,si
+T0123,2026-11-24 00:11,C010,Kiosco 24,kiosco,visa,debito,chip,10269.73,ARS,1,00,si
+T0267,2026-11-24 01:21,C005,Tienda Online Mundo,ecommerce,mastercard,debito,ecommerce,7635.38,ARS,1,00,si
+T0468,2026-11-24 03:14,C003,Estación Ruta 8,combustible,mastercard,credito,qr,12184.56,ARS,1,00,si
+T0458,2026-11-24 05:56,C003,Estación Ruta 8,combustible,visa,credito,chip,15866.52,ARS,12,00,si
+T0428,2026-11-24 09:45,C007,Electro Hogar,electrodomesticos,cabal,debito,qr,9191.96,ARS,1,91,no
+T0190,2026-11-24 10:13,C002,Farmacia Central,farmacia,mastercard,debito,chip,4302.9,ARS,1,00,si
+T0045,2026-11-24 11:00,C006,Café del Puerto,gastronomia,visa,credito,contactless,26544.36,ARS,1,00,si
+T0197,2026-11-24 11:04,C001,Supermercado La Esquina,supermercado,visa,debito,chip,8425.09,ARS,1,00,si
+T0362,2026-11-24 12:09,C007,Electro Hogar,electrodomesticos,visa,debito,contactless,69244.98,ARS,1,00,si
+T0451,2026-11-24 12:20,C009,Viajes Sur,turismo,visa,debito,contactless,40086.96,ARS,1,00,si
+T0474,2026-11-24 13:30,C003,Estación Ruta 8,combustible,visa,debito,chip,5247.0,ARS,1,00,si
+T0048,2026-11-24 13:44,C007,Electro Hogar,electrodomesticos,mastercard,credito,chip,14934.78,ARS,12,51,no
+T0472,2026-11-24 13:57,C010,Kiosco 24,kiosco,mastercard,credito,chip,7107.11,ARS,12,00,si
+T0270,2026-11-24 14:39,C007,Electro Hogar,electrodomesticos,visa,debito,manual,3343.95,ARS,1,00,si
+T0051,2026-11-24 17:23,C003,Estación Ruta 8,combustible,mastercard,debito,ecommerce,18156.27,ARS,1,00,si
+T0076,2026-11-24 18:47,C002,Farmacia Central,farmacia,visa,debito,manual,15431.26,ARS,1,00,si
+T0310,2026-11-24 20:11,C006,Café del Puerto,gastronomia,mastercard,debito,chip,4934.57,ARS,1,00,si
+T0484,2026-11-24 22:14,C008,Ropa Andina,indumentaria,mastercard,debito,chip,13257.37,ARS,1,00,si
+T0096,2026-11-24 22:28,C008,Ropa Andina,indumentaria,visa,debito,manual,25512.86,ARS,1,05,no
+T0150,2026-11-24 22:57,C007,Electro Hogar,electrodomesticos,mastercard,credito,chip,2935.21,ARS,1,00,si
+T0175,2026-11-25 02:18,C001,Supermercado La Esquina,supermercado,mastercard,debito,contactless,23371.27,ARS,1,00,si
+T0016,2026-11-25 05:51,C004,Librería El Faro,libreria,amex,credito,chip,2032.66,ARS,1,54,no
+T0357,2026-11-25 09:03,C002,Farmacia Central,farmacia,visa,credito,contactless,9132.69,ARS,1,51,no
+T0039,2026-11-25 09:41,C004,Librería El Faro,libreria,visa,debito,chip,4814.96,ARS,1,00,si
+T0220,2026-11-25 11:06,C008,Ropa Andina,indumentaria,mastercard,debito,chip,9505.39,ARS,1,00,si
+T0288,2026-11-25 12:28,C003,Estación Ruta 8,combustible,amex,credito,ecommerce,10477.89,ARS,6,00,si
+T0017,2026-11-25 13:03,C003,Estación Ruta 8,combustible,mastercard,credito,chip,24528.16,ARS,1,00,si
+T0226,2026-11-25 13:03,C007,Electro Hogar,electrodomesticos,amex,credito,contactless,25578.5,ARS,1,00,si
+T0346,2026-11-25 13:57,C007,Electro Hogar,electrodomesticos,visa,credito,chip,5715.63,ARS,12,91,no
+T0244,2026-11-25 16:09,C008,Ropa Andina,indumentaria,mastercard,debito,contactless,16960.59,ARS,1,00,si
+T0178,2026-11-25 16:11,C003,Estación Ruta 8,combustible,visa,credito,qr,21835.76,ARS,6,00,si
+T0167,2026-11-25 17:08,C008,Ropa Andina,indumentaria,visa,credito,chip,5122.87,ARS,3,51,no
+T0329,2026-11-25 17:49,C009,Viajes Sur,turismo,visa,debito,contactless,9135.59,ARS,1,00,si
+T0170,2026-11-25 19:48,C009,Viajes Sur,turismo,visa,debito,chip,21792.49,ARS,1,00,si
+T0304,2026-11-25 20:46,C007,Electro Hogar,electrodomesticos,mastercard,credito,chip,33999.52,ARS,1,00,si
+T0387,2026-11-25 21:46,C001,Supermercado La Esquina,supermercado,mastercard,credito,contactless,2474.65,ARS,1,00,si
+T0088,2026-11-25 23:53,C004,Librería El Faro,libreria,mastercard,debito,contactless,14186.09,ARS,1,00,si
+T0194,2026-11-26 00:35,C007,Electro Hogar,electrodomesticos,mastercard,debito,chip,1852.34,ARS,1,00,si
+T0324,2026-11-26 00:52,C007,Electro Hogar,electrodomesticos,mastercard,debito,contactless,31887.4,ARS,1,05,no
+T0089,2026-11-26 01:39,C003,Estación Ruta 8,combustible,visa,debito,qr,4762.82,ARS,1,00,si
+T0466,2026-11-26 03:02,C009,Viajes Sur,turismo,visa,debito,contactless,6496.9,ARS,1,14,no
+T0436,2026-11-26 04:35,C003,Estación Ruta 8,combustible,amex,credito,chip,48484.92,ARS,1,91,no
+T0025,2026-11-26 07:02,C007,Electro Hogar,electrodomesticos,visa,debito,chip,28323.48,ARS,1,00,si
+T0148,2026-11-26 09:26,C007,Electro Hogar,electrodomesticos,visa,credito,contactless,10620.47,ARS,1,00,si
+T0204,2026-11-26 09:34,C009,Viajes Sur,turismo,visa,debito,chip,4021.24,ARS,1,00,si
+T0223,2026-11-26 10:21,C008,Ropa Andina,indumentaria,mastercard,credito,chip,8449.3,ARS,1,00,si
+T0259,2026-11-26 11:09,C010,Kiosco 24,kiosco,amex,credito,ecommerce,4148.21,ARS,12,00,si
+T0426,2026-11-26 13:07,C006,Café del Puerto,gastronomia,visa,debito,chip,11925.06,ARS,1,00,si
+T0189,2026-11-26 13:28,C003,Estación Ruta 8,combustible,mastercard,debito,chip,2962.21,ARS,1,91,no
+T0235,2026-11-26 14:16,C009,Viajes Sur,turismo,amex,credito,contactless,50689.34,ARS,1,00,si
+T0333,2026-11-26 15:03,C006,Café del Puerto,gastronomia,mastercard,credito,ecommerce,4498.44,ARS,1,00,si
+T0330,2026-11-26 17:50,C001,Supermercado La Esquina,supermercado,mastercard,debito,manual,16916.23,ARS,1,00,si
+T0174,2026-11-26 19:34,C003,Estación Ruta 8,combustible,mastercard,debito,ecommerce,5588.26,ARS,1,00,si
+T0363,2026-11-26 21:08,C006,Café del Puerto,gastronomia,mastercard,credito,ecommerce,14803.27,ARS,6,00,si
+T0488,2026-11-27 00:07,C003,Estación Ruta 8,combustible,visa,debito,contactless,5940.35,ARS,1,00,si
+T0313,2026-11-27 00:16,C009,Viajes Sur,turismo,mastercard,debito,ecommerce,1372.94,ARS,1,00,si
+T0311,2026-11-27 02:51,C002,Farmacia Central,farmacia,cabal,credito,chip,4112.74,ARS,1,00,si
+T0431,2026-11-27 04:00,C001,Supermercado La Esquina,supermercado,visa,credito,contactless,3872.17,ARS,1,00,si
+T0399,2026-11-27 05:51,C007,Electro Hogar,electrodomesticos,visa,debito,contactless,30631.15,ARS,1,00,si
+T0200,2026-11-27 06:55,C007,Electro Hogar,electrodomesticos,mastercard,credito,contactless,2520.19,ARS,6,00,si
+T0128,2026-11-27 07:14,C007,Electro Hogar,electrodomesticos,mastercard,debito,contactless,10569.02,ARS,1,05,no
+T0343,2026-11-27 07:23,C008,Ropa Andina,indumentaria,cabal,debito,qr,2178.44,ARS,1,91,no
+T0450,2026-11-27 08:01,C008,Ropa Andina,indumentaria,visa,debito,qr,1797.99,ARS,1,00,si
+T0141,2026-11-27 08:56,C003,Estación Ruta 8,combustible,visa,credito,chip,12203.5,ARS,6,00,si
+T0144,2026-11-27 09:52,C005,Tienda Online Mundo,ecommerce,mastercard,credito,ecommerce,12091.5,ARS,3,00,si
+T0439,2026-11-27 10:09,C009,Viajes Sur,turismo,mastercard,debito,contactless,4755.67,ARS,1,00,si
+T0222,2026-11-27 12:57,C001,Supermercado La Esquina,supermercado,cabal,credito,qr,8429.45,ARS,1,91,no
+T0478,2026-11-27 16:58,C010,Kiosco 24,kiosco,visa,debito,contactless,7108.81,ARS,1,91,no
+T0446,2026-11-27 20:00,C001,Supermercado La Esquina,supermercado,mastercard,debito,contactless,3004.22,ARS,1,00,si
+T0065,2026-11-27 23:08,C008,Ropa Andina,indumentaria,visa,debito,ecommerce,5734.21,ARS,1,00,si
+T0332,2026-11-27 23:11,C004,Librería El Faro,libreria,cabal,debito,contactless,16627.62,ARS,1,00,si
+T0049,2026-11-28 02:23,C008,Ropa Andina,indumentaria,visa,credito,chip,38388.65,ARS,6,00,si
+T0258,2026-11-28 04:00,C003,Estación Ruta 8,combustible,mastercard,debito,contactless,1670.2,ARS,1,00,si
+T0231,2026-11-28 05:05,C007,Electro Hogar,electrodomesticos,mastercard,credito,contactless,43704.41,ARS,6,00,si
+T0456,2026-11-28 06:39,C003,Estación Ruta 8,combustible,visa,credito,contactless,4886.49,ARS,3,00,si
+T0406,2026-11-28 07:18,C008,Ropa Andina,indumentaria,visa,credito,manual,19618.42,ARS,6,00,si
+T0413,2026-11-28 10:07,C007,Electro Hogar,electrodomesticos,mastercard,credito,contactless,7380.94,ARS,3,00,si
+T0145,2026-11-28 12:49,C009,Viajes Sur,turismo,mastercard,credito,manual,37293.69,ARS,1,00,si
+T0185,2026-11-28 12:58,C003,Estación Ruta 8,combustible,mastercard,credito,contactless,1424.62,ARS,12,00,si
+T0493,2026-11-28 13:27,C005,Tienda Online Mundo,ecommerce,visa,debito,ecommerce,6417.1,ARS,1,00,si
+T0188,2026-11-28 14:38,C005,Tienda Online Mundo,ecommerce,mastercard,credito,ecommerce,6183.97,ARS,1,00,si
+T0345,2026-11-28 15:21,C006,Café del Puerto,gastronomia,mastercard,debito,contactless,5766.66,ARS,1,00,si
+T0278,2026-11-28 19:42,C004,Librería El Faro,libreria,visa,debito,contactless,14649.0,ARS,1,00,si
+T0486,2026-11-28 21:19,C009,Viajes Sur,turismo,mastercard,credito,contactless,6438.05,ARS,1,00,si
+T0482,2026-11-28 22:27,C004,Librería El Faro,libreria,visa,debito,chip,19853.08,ARS,1,00,si
+T0460,2026-11-28 23:28,C007,Electro Hogar,electrodomesticos,visa,debito,chip,10097.55,ARS,1,05,no
+T0114,2026-11-29 00:27,C007,Electro Hogar,electrodomesticos,mastercard,debito,contactless,40058.11,ARS,1,00,si
+T0287,2026-11-29 01:00,C002,Farmacia Central,farmacia,visa,debito,ecommerce,11280.05,ARS,1,05,no
+T0152,2026-11-29 03:03,C004,Librería El Faro,libreria,visa,debito,manual,2451.21,ARS,1,05,no
+T0059,2026-11-29 06:39,C001,Supermercado La Esquina,supermercado,visa,debito,ecommerce,546.4,ARS,1,00,si
+T0079,2026-11-29 10:43,C005,Tienda Online Mundo,ecommerce,mastercard,debito,ecommerce,4351.06,ARS,1,00,si
+T0296,2026-11-29 11:19,C002,Farmacia Central,farmacia,visa,debito,ecommerce,10608.53,ARS,1,00,si
+T0062,2026-11-29 13:06,C005,Tienda Online Mundo,ecommerce,mastercard,debito,ecommerce,12078.73,ARS,1,00,si
+T0429,2026-11-29 15:35,C009,Viajes Sur,turismo,visa,credito,contactless,9439.85,ARS,1,00,si
+T0490,2026-11-29 16:50,C003,Estación Ruta 8,combustible,mastercard,debito,ecommerce,2673.95,ARS,1,00,si
+T0291,2026-11-29 18:45,C003,Estación Ruta 8,combustible,amex,credito,ecommerce,14649.86,ARS,6,00,si
+T0382,2026-11-29 19:56,C001,Supermercado La Esquina,supermercado,visa,credito,contactless,14062.39,ARS,3,00,si
+T0435,2026-11-29 20:32,C008,Ropa Andina,indumentaria,visa,debito,chip,18965.15,ARS,1,00,si
+T0007,2026-11-29 21:33,C003,Estación Ruta 8,combustible,visa,debito,contactless,11374.09,ARS,1,00,si
+T0064,2026-11-29 22:13,C006,Café del Puerto,gastronomia,mastercard,credito,chip,15036.16,ARS,1,05,no
+T0469,2026-11-29 22:32,C007,Electro Hogar,electrodomesticos,amex,credito,ecommerce,11316.44,ARS,3,00,si
+T0116,2026-11-30 02:29,C002,Farmacia Central,farmacia,visa,debito,manual,3330.66,ARS,1,00,si
+T0182,2026-11-30 02:49,C010,Kiosco 24,kiosco,cabal,credito,chip,910.8,ARS,6,00,si
+T0137,2026-11-30 03:12,C002,Farmacia Central,farmacia,mastercard,debito,contactless,10989.08,ARS,1,00,si
+T0225,2026-11-30 04:42,C001,Supermercado La Esquina,supermercado,mastercard,credito,contactless,2081.92,ARS,1,54,no
+T0121,2026-11-30 06:41,C009,Viajes Sur,turismo,mastercard,credito,contactless,30199.27,ARS,3,54,no
+T0496,2026-11-30 08:07,C002,Farmacia Central,farmacia,visa,debito,chip,4970.98,ARS,1,00,si
+T0269,2026-11-30 08:32,C002,Farmacia Central,farmacia,mastercard,debito,ecommerce,12613.99,ARS,1,00,si
+T0281,2026-11-30 08:47,C009,Viajes Sur,turismo,mastercard,debito,contactless,7712.28,ARS,1,00,si
+T0368,2026-11-30 11:06,C007,Electro Hogar,electrodomesticos,amex,credito,contactless,14681.55,ARS,1,91,no
+T0386,2026-11-30 14:33,C003,Estación Ruta 8,combustible,cabal,debito,qr,8176.88,ARS,1,00,si
+T0367,2026-11-30 15:42,C001,Supermercado La Esquina,supermercado,visa,credito,contactless,17755.62,ARS,1,05,no
+T0023,2026-11-30 16:18,C005,Tienda Online Mundo,ecommerce,mastercard,credito,ecommerce,32162.68,ARS,1,00,si
+T0404,2026-11-30 17:39,C008,Ropa Andina,indumentaria,visa,debito,ecommerce,2205.26,ARS,1,00,si
+T0021,2026-11-30 17:44,C004,Librería El Faro,libreria,mastercard,debito,chip,6576.09,ARS,1,00,si
+T0464,2026-11-30 18:56,C010,Kiosco 24,kiosco,visa,credito,qr,8782.54,ARS,3,00,si
+T0044,2026-11-30 19:06,C003,Estación Ruta 8,combustible,visa,credito,contactless,795.76,ARS,6,00,si
+T0009,2026-11-30 19:54,C004,Librería El Faro,libreria,amex,credito,ecommerce,12192.31,ARS,1,00,si
+T0251,2026-11-30 22:49,C009,Viajes Sur,turismo,visa,debito,qr,3552.79,ARS,1,00,si

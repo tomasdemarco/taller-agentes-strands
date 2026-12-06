@@ -1,0 +1,75 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Description: >
+  Acceso temporal y aislado a Bedrock para el taller de agentes. Un usuario IAM sin consola ni access keys,
+  que solo puede invocar Claude Haiku 4.5 hasta una fecha de vencimiento, y una alerta de presupuesto.
+  La API key de Bedrock se crea aparte con infra/crear-acceso.ps1.
+
+Parameters:
+  Vencimiento:
+    Type: String
+    Description: Fecha y hora UTC hasta la que vale el acceso (ISO 8601, por ejemplo 2026-11-20T23:59:59Z)
+    AllowedPattern: '\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z'
+  EmailAlerta:
+    Type: String
+    Description: Mail que recibe la alerta de presupuesto
+  PresupuestoUsd:
+    Type: Number
+    Default: 20
+    Description: Gasto mensual de Bedrock (US$) que dispara la alerta
+
+Resources:
+  UsuarioTaller:
+    Type: AWS::IAM::User
+    Properties:
+      UserName: !Sub "workshop-bedrock-${AWS::Region}"
+      Tags:
+        - { Key: Proposito, Value: taller-agentes }
+        - { Key: Vence, Value: !Ref Vencimiento }
+
+  SoloHaiku:
+    Type: AWS::IAM::Policy
+    Properties:
+      PolicyName: invocar-solo-haiku
+      Users: [!Ref UsuarioTaller]
+      PolicyDocument:
+        Version: "2012-10-17"
+        Statement:
+          - Sid: InvocarHaiku
+            Effect: Allow
+            Action:
+              - bedrock:InvokeModel
+              - bedrock:InvokeModelWithResponseStream
+            Resource:
+              # Perfil de inferencia entre regiones y el modelo base en las regiones a las que puede rutear.
+              - !Sub "arn:aws:bedrock:${AWS::Region}:${AWS::AccountId}:inference-profile/us.anthropic.claude-haiku-4-5-*"
+              - "arn:aws:bedrock:us-east-1::foundation-model/anthropic.claude-haiku-4-5-*"
+              - "arn:aws:bedrock:us-east-2::foundation-model/anthropic.claude-haiku-4-5-*"
+              - "arn:aws:bedrock:us-west-2::foundation-model/anthropic.claude-haiku-4-5-*"
+            Condition:
+              DateLessThan: { "aws:CurrentTime": !Ref Vencimiento }
+          - Sid: UsarApiKey
+            Effect: Allow
+            Action: bedrock:CallWithBearerToken
+            Resource: "*"
+            Condition:
+              DateLessThan: { "aws:CurrentTime": !Ref Vencimiento }
+
+  AlertaGasto:
+    Type: AWS::Budgets::Budget
+    Properties:
+      Budget:
+        BudgetName: workshop-bedrock
+        BudgetType: COST
+        TimeUnit: MONTHLY
+        BudgetLimit: { Amount: !Ref PresupuestoUsd, Unit: USD }
+        CostFilters:
+          Service: ["Amazon Bedrock"]
+      NotificationsWithSubscribers:
+        - Notification: { NotificationType: ACTUAL, ComparisonOperator: GREATER_THAN, Threshold: 50 }
+          Subscribers: [{ SubscriptionType: EMAIL, Address: !Ref EmailAlerta }]
+        - Notification: { NotificationType: ACTUAL, ComparisonOperator: GREATER_THAN, Threshold: 100 }
+          Subscribers: [{ SubscriptionType: EMAIL, Address: !Ref EmailAlerta }]
+
+Outputs:
+  Usuario:
+    Value: !Ref UsuarioTaller

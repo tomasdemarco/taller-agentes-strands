@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Analista de pagos</title>
+<style>
+  body { font-family: system-ui, sans-serif; max-width: 760px; margin: 40px auto; padding: 0 16px; }
+  form { display: flex; gap: 8px; }
+  input { flex: 1; padding: 8px; font-size: 1rem; }
+  button { padding: 8px 16px; }
+  #respuesta { white-space: pre-wrap; margin-top: 20px; line-height: 1.5; }
+  .herr { color: #666; font-size: .85rem; font-family: monospace; }
+  #pie { color: #666; margin-top: 12px; font-size: .9rem; }
+</style>
+</head>
+<body>
+<h1>Analista de pagos</h1>
+<form id="f">
+  <input id="q" value="¿Qué patrón explica los rechazos con código 91?" autocomplete="off">
+  <button>Preguntar</button>
+</form>
+<div id="herramientas"></div>
+<div id="respuesta"></div>
+<div id="pie"></div>
+<script>
+const $ = (id) => document.getElementById(id);
+let fuente;
+$("f").onsubmit = (e) => {
+  e.preventDefault();
+  if (fuente) fuente.close();
+  $("respuesta").textContent = ""; $("herramientas").textContent = ""; $("pie").textContent = "pensando…";
+  fuente = new EventSource("/preguntar?q=" + encodeURIComponent($("q").value));
+  fuente.addEventListener("texto", (ev) => { $("respuesta").textContent += JSON.parse(ev.data).t; });
+  fuente.addEventListener("herramienta", (ev) => {
+    const h = JSON.parse(ev.data);
+    const div = document.createElement("div");
+    div.className = "herr";
+    div.textContent = "→ " + h.nombre + " " + JSON.stringify(h.input);
+    $("herramientas").appendChild(div);
+  });
+  fuente.addEventListener("fin", (ev) => {
+    const d = JSON.parse(ev.data);
+    $("pie").textContent = `${d.tokens.toLocaleString()} tokens · ≈ US$ ${d.usd.toFixed(4)}`;
+    fuente.close();
+  });
+  fuente.addEventListener("error", (ev) => {
+    $("pie").textContent = ev.data ? "error: " + JSON.parse(ev.data).mensaje : "se cortó la conexión";
+    fuente.close();
+  });
+};
+</script>
+</body>
+</html>

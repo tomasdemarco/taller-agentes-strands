@@ -1,0 +1,23 @@
+"""Paso 1: el agente más chico posible. Un modelo, un prompt de sistema y una pregunta.
+
+Uso: python pasos/01_primer_agente/agente.py
+"""
+import pathlib
+import sys
+
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[2]))
+
+from strands import Agent  # noqa: E402
+
+from comun.modelo import modelo, resumen  # noqa: E402
+
+agente = Agent(
+    model=modelo(),
+    system_prompt="Sos un analista de pagos con tarjeta. Respondés en español rioplatense, claro y en pocas líneas.",
+)
+
+# Llamar al agente como una función: imprime la respuesta mientras se genera y devuelve el resultado.
+resultado = agente("¿Qué significa que una transacción sea rechazada con código 91? ¿Qué podría revisar el comercio?")
+
+print("\n\n" + resumen(resultado))
+# Sin herramientas, el agente solo sabe lo que sabe el modelo: no conoce NUESTRAS transacciones. Eso es el paso 2.
