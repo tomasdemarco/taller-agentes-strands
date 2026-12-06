@@ -39,8 +39,11 @@ agente = Agent(
                   "Respondés en español rioplatense, en pocas líneas.",
 )
 
-resultado = agente("Estación Ruta 8 dice que le rechazan pagos con código 58. ¿Cuántos hubo? Dame 3 ejemplos con "
-                   "fecha, terminal y modo de ingreso.")
+PREGUNTA = ("Estación Ruta 8 dice que le rechazan pagos con código 58. ¿Cuántos hubo? Dame 3 ejemplos con "
+            "fecha, terminal y modo de ingreso.")
+
+# Podés pasar otra pregunta: python pasos/02_herramienta/agente.py "tu pregunta"
+resultado = agente(sys.argv[1] if len(sys.argv) > 1 else PREGUNTA)
 print("\n\n" + resumen(resultado))
 
 # Para ver qué herramientas llamó y con qué argumentos:
