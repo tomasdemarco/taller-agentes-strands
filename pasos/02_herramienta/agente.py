@@ -17,7 +17,8 @@ from comun.modelo import modelo, resumen  # noqa: E402
 
 
 @tool
-def buscar_transacciones(comercio: str = "", modo_ingreso: str = "", codigo_respuesta: str = "", limite: int = 20) -> str:
+def buscar_transacciones(comercio: str = "", modo_ingreso: str = "", codigo_respuesta: str = "",
+                         limite: int = 20) -> str:
     """Busca transacciones de los comercios que procesamos. Los filtros vacíos no filtran.
 
     Args:
