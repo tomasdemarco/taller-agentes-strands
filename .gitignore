@@ -4,3 +4,4 @@ __pycache__/
 .env
 salida/
 .strands/
+.ruff_cache/
