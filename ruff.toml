@@ -3,7 +3,6 @@ line-length = 120
 [lint]
 select = ["E", "F", "I", "B"]
 
-
 [lint.per-file-ignores]
-# La API de ejemplo es otro proyecto: ahí 'app' es un paquete local.
+# La API de ejemplo es otro proyecto: 'app' es un paquete local.
 "api-autorizaciones/**" = ["I001"]
