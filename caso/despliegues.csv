@@ -1,0 +1,5 @@
+fecha,servicio,version,ambiente,responsable,notas
+2026-10-21 05:00,api-autorizaciones,1.4.0,produccion,Equipo Autorizaciones,Primera versión
+2026-11-17 05:10,api-autorizaciones,1.4.1,produccion,Equipo Autorizaciones,Se despliega junto con 1.4.2 en la misma ventana
+2026-11-17 05:10,api-autorizaciones,1.4.2,produccion,Equipo Autorizaciones,Se despliega junto con 1.4.1 en la misma ventana
+2026-11-17 05:40,portal-comercios,3.2.0,produccion,Equipo Portal,Nuevo reporte de liquidaciones
