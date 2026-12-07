@@ -40,7 +40,7 @@ BINES = {"visa": ["451234", "454545", "450799", "476173"], "mastercard": ["53001
 
 
 def elegir(opciones):
-    valores, pesos = zip(*opciones)
+    valores, pesos = zip(*opciones, strict=True)
     return random.choices(valores, weights=pesos)[0]
 
 
