@@ -43,7 +43,7 @@ codigo = especialista("código", "Sos el especialista en código. Con el histori
                       [ver_historial, ver_commit, leer_archivo, buscar_en_repo])
 funcional = especialista("funcional", "Sos el especialista funcional. Reportá solo lo que dice el documento "
                          "funcional: la regla que aplica a las cuotas, citada textual con su id, y el resultado "
-                         "esperado para 1, 11, 12 y 13 cuotas. No supongas configuraciones ni causas: eso no es tu tarea.",
+                         "esperado para 1, 11, 12 y 13 cuotas. No supongas configuraciones ni causas: no es tu tarea.",
                          [leer_funcional])
 integrador = Agent(
     name="integrador", model=modelo(), callback_handler=None,
