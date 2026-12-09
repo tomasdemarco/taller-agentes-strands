@@ -1,7 +1,37 @@
-"""El informe del reclamo como objeto (desde el paso 5): cada dato tiene su campo, y el siguiente paso lo puede usar."""
+"""El informe del reclamo: sus cinco secciones, y desde el paso 5 también como objeto."""
 from __future__ import annotations
 
+import re
+import unicodedata
+
 from pydantic import BaseModel, Field
+
+SECCIONES = ("analisis", "diagnostico", "pruebas_replicar", "fix", "pruebas_ok")
+TITULOS = {"analisis": "Análisis del reclamo", "diagnostico": "Diagnóstico",
+           "pruebas_replicar": "Pruebas para replicar", "fix": "Fix propuesto", "pruebas_ok": "Pruebas para dar el OK"}
+
+
+def pendiente(texto: str) -> bool:
+    return not texto.strip() or texto.strip().lower().startswith("pendiente")
+
+
+def _sin_tildes(texto: str) -> str:
+    return unicodedata.normalize("NFKD", texto).encode("ascii", "ignore").decode().lower()
+
+
+def separar_secciones(texto: str) -> dict[str, str]:
+    """Separa un informe en texto libre por sus títulos (## Análisis del reclamo, ## Diagnóstico, ...)."""
+    informe = {s: "" for s in SECCIONES}
+    actual = None
+    for linea in texto.splitlines():
+        titulo = re.match(r"^\s*#+\s*(.+?)\s*$", linea)
+        if titulo:
+            nombre = _sin_tildes(titulo.group(1))
+            actual = next((s for s in SECCIONES if _sin_tildes(TITULOS[s]) in nombre), actual)
+            continue
+        if actual:
+            informe[actual] += linea + "\n"
+    return informe
 
 
 class Diagnostico(BaseModel):

@@ -8,11 +8,11 @@ import time
 
 from strands.hooks import BeforeToolCallEvent, HookProvider, HookRegistry
 
-from comun import puntaje
+from comun.informe import SECCIONES, TITULOS, pendiente
 from comun.modelo import costo
 
 SALIDA = pathlib.Path(__file__).resolve().parent.parent / "salida"
-GRIS, VERDE, ROJO, NEGRITA, FIN = "\033[90m", "\033[32m", "\033[31m", "\033[1m", "\033[0m"
+GRIS, NEGRITA, FIN = "\033[90m", "\033[1m", "\033[0m"
 if sys.platform == "win32":
     import os
     os.system("")  # activa los colores en la consola de Windows
@@ -41,7 +41,7 @@ def _corto(entrada) -> str:
 
 
 class Corrida:
-    """Mide tiempo y costo de una corrida completa, y al final muestra el informe y el puntaje."""
+    """Mide tiempo y costo de una corrida completa, y al final muestra el informe del reclamo."""
 
     def __init__(self, paso: int, titulo: str):
         self.paso, self.titulo, self.usos, self.inicio = paso, titulo, [], time.time()
@@ -56,22 +56,13 @@ class Corrida:
         usd = sum(costo(u) for u in self.usos)
         tokens = sum(u.get("totalTokens", 0) for u in self.usos)
         print(f"\n{NEGRITA}━━━ Informe del reclamo ━━━{FIN}")
-        for s in puntaje.SECCIONES:
+        for s in SECCIONES:
             texto = informe.get(s, "").strip()
-            print(f"\n{NEGRITA}{puntaje.TITULOS[s]}{FIN}")
-            print(f"{GRIS}pendiente{FIN}" if puntaje.pendiente(texto) else texto)
-        resultado, uso_juez = puntaje.evaluar(informe)
-        aciertos = sum(ok for _, ok, _ in resultado)
-        print(f"\n{NEGRITA}━━━ Puntaje: {aciertos} de {len(resultado)} ━━━{FIN}")
-        for p, ok, cita in resultado:
-            print(f"  {VERDE + '✔' if ok else ROJO + '✘'}{FIN} {p.descripcion}")
-            if ok and cita:
-                print(f"{GRIS}      «{cita[:110]}»{FIN}")
-        print(f"\n{tokens:,} tokens · ≈ US$ {usd:.4f} · {segundos:.0f} s"
-              f"{GRIS}   (corrección del juez aparte: ≈ US$ {costo(uso_juez):.4f}){FIN}")
+            print(f"\n{NEGRITA}{TITULOS[s]}{FIN}")
+            print(f"{GRIS}pendiente{FIN}" if pendiente(texto) else texto)
+        print(f"\n{tokens:,} tokens · ≈ US$ {usd:.4f} · {segundos:.0f} s")
         SALIDA.mkdir(exist_ok=True)
         (SALIDA / f"paso_{self.paso:02d}.json").write_text(json.dumps({
-            "paso": self.paso, "titulo": self.titulo, "informe": informe, "aciertos": aciertos,
-            "puntos": [{"descripcion": p.descripcion, "ok": ok, "cita": cita} for p, ok, cita in resultado],
+            "paso": self.paso, "titulo": self.titulo, "informe": informe,
             "tokens": tokens, "usd": round(usd, 5), "segundos": round(segundos, 1),
         }, ensure_ascii=False, indent=2), encoding="utf-8")

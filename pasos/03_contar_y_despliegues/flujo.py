@@ -9,7 +9,8 @@ sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[2]))
 
 from strands import Agent  # noqa: E402
 
-from comun import caso, prompts, puntaje  # noqa: E402
+from comun import caso, prompts  # noqa: E402
+from comun.informe import separar_secciones  # noqa: E402
 from comun.modelo import modelo  # noqa: E402
 from comun.salida import Corrida, mostrar_actividad  # noqa: E402
 from comun.tools_log import buscar_autorizaciones, contar_autorizaciones, ver_despliegues  # noqa: E402  # NUEVO
@@ -27,4 +28,4 @@ analista = Agent(
 
 resultado = analista("Atendé este reclamo:\n\n" + caso.reclamo())
 corrida.sumar(resultado)
-corrida.terminar(puntaje.separar_secciones(str(resultado)))
+corrida.terminar(separar_secciones(str(resultado)))
