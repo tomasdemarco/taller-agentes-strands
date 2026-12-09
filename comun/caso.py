@@ -36,4 +36,7 @@ def filtrar(**filtros) -> list[dict]:
 
 
 def contar_por(campo: str, filas: list[dict]) -> dict[str, int]:
-    return dict(collections.Counter(str(a[campo]) for a in filas).most_common())
+    conteo = collections.Counter(str(a[campo]) for a in filas)
+    if campo == "dia":  # por fecha, para que el primer día sea el primero de la lista
+        return dict(sorted(conteo.items()))
+    return dict(conteo.most_common())
