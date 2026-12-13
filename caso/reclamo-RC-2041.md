@@ -10,7 +10,7 @@
 
 ## Mensaje del comercio
 
-> Hola, desde el martes casi todas las ventas en 12 cuotas nos salen rechazadas, el posnet dice "transacción inválida". En 1, 3 y 6 cuotas anda bien. Probamos con distintas tarjetas, Visa y Mastercard, y pasa lo mismo en las dos cajas. Tenemos la promo de 12 cuotas sin interés de electrodomésticos y estamos perdiendo ventas todos los días. Por favor revísenlo urgente.
+> Hola, desde el martes casi todas las ventas en 12 cuotas nos salen rechazadas, la terminal dice "transacción inválida". En 1, 3 y 6 cuotas anda bien. Probamos con distintas tarjetas, Visa y Mastercard, y pasa lo mismo en las dos cajas. Tenemos la promo de 12 cuotas sin interés de electrodomésticos y estamos perdiendo ventas todos los días. Por favor revísenlo urgente.
 
 ## Notas de la mesa de ayuda
 
