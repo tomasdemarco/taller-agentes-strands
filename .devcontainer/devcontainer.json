@@ -19,5 +19,5 @@
     "8000": { "label": "Paso 10: página web" },
     "8080": { "label": "Paso 11: AgentCore local" }
   },
-  "hostRequirements": { "cpus": 2 }
+  "hostRequirements": { "cpus": 4 }
 }

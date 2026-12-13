@@ -28,7 +28,7 @@ Las librerías que se instalan con `requirements.txt`:
 
 ## Opción A: en GitHub Codespaces
 
-Un Codespace es un VS Code en el navegador con todo ya instalado. Corre en la cuenta de GitHub de cada participante: las cuentas personales tienen horas gratis por mes, de sobra para el taller.
+Un Codespace es un VS Code en el navegador con todo ya instalado. Corre en la cuenta de GitHub de cada participante, en una máquina de 4 núcleos. Las cuentas personales traen 120 horas-núcleo gratis por mes: el taller usa unas 12 (3 horas × 4 núcleos). Lo que te queda lo ves en https://github.com/settings/billing/usage, filtrando por Codespaces.
 
 1. Abrí https://github.com/tomasdemarco/taller-agentes-strands.
 2. **Code** → **Codespaces** → **Create codespace on main**.
