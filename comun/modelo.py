@@ -21,7 +21,7 @@ PRECIOS = {"entrada": 1.0, "salida": 5.0, "cache_lectura": 0.1, "cache_escritura
 
 
 def modelo(cache: bool = False, temperatura: float = 0.2) -> BedrockModel:
-    """Modelo de Bedrock listo para un Agent. cache=True activa la caché de prompt (paso 5)."""
+    """Modelo de Bedrock listo para un Agent. cache=True activa la caché de prompt (paso 6)."""
     perfil = None if os.environ.get("AWS_BEARER_TOKEN_BEDROCK") else os.environ.get("AWS_PROFILE")
     sesion = boto3.Session(profile_name=perfil, region_name=REGION)
     extra = {"cache_config": CacheConfig(strategy="auto")} if cache else {}
