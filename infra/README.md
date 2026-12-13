@@ -10,7 +10,7 @@ Con la key no se puede usar otro modelo ni otro servicio de AWS. Si se filtra, s
 
 ## Crear
 
-Requiere la cuenta con acceso a Claude Haiku 4.5 habilitado en Bedrock y el venv del taller activo.
+Requiere la cuenta con acceso a Claude Haiku 4.5 habilitado en Bedrock y un Python con `boto3` (el AWS CLI todavía no acepta el vencimiento de la key). El script usa, en este orden: el que pases con `-Python`, el `.venv` del repo o el que esté activo.
 
 ```powershell
 ./infra/crear-acceso.ps1 -Email yo@ejemplo.com -Perfil <perfil> -Dias 1
