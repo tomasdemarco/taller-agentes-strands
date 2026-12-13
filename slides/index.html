@@ -253,30 +253,10 @@ agente("¿En qué estado está el pedido 123?")</pre>
 <pre>{"name": "consultar_pedido", "input": {"id": "123"}}</pre>
     </div>
   </div>
-  <p class="pie"><b>Taller</b> · paso 2</p>
+  <p class="pie"><b>Taller</b> · pasos 2 a 4</p>
 </section>
 
 <section data-pieza="5">
-  <h2>Una respuesta que entienda otro programa</h2>
-  <p class="problema"><b>Problema</b>El modelo contesta en texto libre. Otro programa no puede leerlo de forma confiable para guardarlo, compararlo o mandarlo a otra API.</p>
-  <div class="soluciones">
-    <div class="sol"><span class="tipo strands">Strands</span>
-      <div class="cab"><span class="nombre">Salida estructurada</span></div>
-      <p>Definís la forma de la respuesta con una clase de Python, y el agente tiene que devolver un objeto con esa forma.</p>
-      <p class="como">Strands revisa que cumpla. Si falta un campo o un valor no es válido, le pide al modelo que lo corrija.</p></div>
-<pre>class Resumen(BaseModel):
-    titulo: str
-    prioridad: Literal["baja", "media", "alta"]
-    acciones: list[str]
-
-r = agente("Resumí este incidente",
-           structured_output_model=Resumen)
-r.structured_output.prioridad   # "alta"</pre>
-  </div>
-  <p class="pie"><b>Taller</b> · paso 3</p>
-</section>
-
-<section data-pieza="6">
   <h2>Preguntas que necesitan varias consultas</h2>
   <p class="problema"><b>Problema</b>"¿Por qué bajaron las ventas?" no se responde con una sola consulta. Hay que mirar varias cosas y cruzarlas.</p>
   <div class="soluciones">
@@ -297,10 +277,56 @@ r.structured_output.prioridad   # "alta"</pre>
       <p>El modelo puede deducir un número en vez de calcularlo, y lo dice igual de seguro.</p>
       <p class="como">Si un número importa, que salga de una tool.</p></div>
   </div>
-  <p class="pie"><b>Taller</b> · paso 4</p>
+  <p class="pie"><b>Taller</b> · pasos 3 y 4</p>
+</section>
+
+<section data-pieza="6">
+  <h2>Dividir el trabajo</h2>
+  <p class="problema"><b>Problema</b>Un solo agente con todas las tools y un prompt largo se dispersa: mejora en un punto y empeora en otro. Y en cada vuelta arrastra todo lo que leyó.</p>
+  <div class="dos">
+    <div class="soluciones" style="grid-template-columns:1fr">
+      <div class="sol"><span class="tipo practica">Práctica</span>
+        <div class="cab"><span class="nombre">Especialistas</span></div>
+        <p>Cada agente con una tarea concreta, un prompt corto y solo sus tools. Un integrador cruza lo que encontraron.</p>
+        <p class="como">Cada uno carga solo su parte del contexto: sale más barato que uno que lo lee todo.</p></div>
+      <div class="sol"><span class="tipo strands">Strands</span>
+        <div class="cab"><span class="nombre">Graph</span></div>
+        <p><code>GraphBuilder</code> arma el flujo: quién arranca y quién espera a quién. Los que no dependen de otro corren en paralelo.</p>
+        <p class="como">Hay otras formas: <code>Swarm</code> (los agentes se pasan la tarea) o un agente como tool de otro (<code>revisor.as_tool()</code>).</p></div>
+    </div>
+<pre>grafo = GraphBuilder()
+grafo.add_node(integrador, "integrador")
+for nodo in (datos, codigo, funcional):
+    grafo.add_node(nodo, nodo.name)
+    grafo.set_entry_point(nodo.name)        # arrancan a la vez
+    grafo.add_edge(nodo.name, "integrador") # espera a los tres
+
+resultado = grafo.build()(reclamo)</pre>
+  </div>
+  <p class="pie"><b>Taller</b> · paso 5</p>
 </section>
 
 <section data-pieza="7">
+  <h2>Una respuesta que entienda otro programa</h2>
+  <p class="problema"><b>Problema</b>El modelo contesta en texto libre. Otro programa no puede leerlo de forma confiable para guardarlo, compararlo o mandarlo a otra API.</p>
+  <div class="soluciones">
+    <div class="sol"><span class="tipo strands">Strands</span>
+      <div class="cab"><span class="nombre">Salida estructurada</span></div>
+      <p>Definís la forma de la respuesta con una clase de Python, y el agente tiene que devolver un objeto con esa forma.</p>
+      <p class="como">Strands revisa que cumpla. Si falta un campo o un valor no es válido, le pide al modelo que lo corrija.</p></div>
+<pre>class Resumen(BaseModel):
+    titulo: str
+    prioridad: Literal["baja", "media", "alta"]
+    acciones: list[str]
+
+r = agente("Resumí este incidente",
+           structured_output_model=Resumen)
+r.structured_output.prioridad   # "alta"</pre>
+  </div>
+  <p class="pie"><b>Taller</b> · paso 5</p>
+</section>
+
+<section data-pieza="8">
   <h2>El costo</h2>
   <p class="problema"><b>Problema</b>El modelo no recuerda nada entre vueltas. En cada vuelta hay que mandarle otra vez toda la conversación, así que cada vuelta es más cara que la anterior.</p>
   <div class="sol" style="margin-bottom:1.1rem">
@@ -326,10 +352,47 @@ r.structured_output.prioridad   # "alta"</pre>
       <div class="cab"><span class="nombre">Resumen de conversación</span></div>
       <p>Cuando la conversación se alarga, reemplaza los mensajes viejos por un resumen corto.</p></div>
   </div>
-  <p class="pie"><b>Taller</b> · paso 5</p>
+  <p class="pie"><b>Taller</b> · paso 6</p>
 </section>
 
-<section data-pieza="8">
+<section data-pieza="9">
+  <h2>Tools de otro equipo</h2>
+  <p class="problema"><b>Problema</b>Las tools viven en el código de cada agente. Si otro equipo quiere usar las nuestras, o nosotros las suyas, hay que copiarlas y mantenerlas dos veces.</p>
+  <div class="dos">
+    <div class="soluciones" style="grid-template-columns:1fr">
+      <div class="sol"><span class="tipo practica">Estándar abierto</span>
+        <div class="cab"><span class="nombre">MCP · Model Context Protocol</span></div>
+        <p>Un programa (el <b>servidor</b>) ofrece tools y cualquier agente (el <b>cliente</b>) las usa. El servidor no sabe quién lo llama.</p>
+        <p class="como">Lo entienden Strands, Kiro, Claude, VS Code y Cursor. Corre local (stdin/stdout) o remoto (HTTP).</p></div>
+      <div class="sol"><span class="tipo strands">Strands</span>
+        <div class="cab"><span class="nombre">MCPClient</span></div>
+        <p>Se conecta al servidor y sus tools quedan en el agente como cualquier otra. Con <code>tool_filters</code>, cada agente ve solo las que necesita.</p></div>
+      <div class="sol"><span class="tipo aws">AWS</span>
+        <div class="cab"><img src="img/agentcore.svg" alt=""><span class="nombre">AgentCore Gateway</span></div>
+        <p>Publica APIs y funciones Lambda que ya tenés como un servidor MCP, con autenticación.</p></div>
+    </div>
+    <div>
+<pre># servidor: lo publica el equipo de la API
+servidor = MCPServer("repo-api")
+
+@servidor.tool()
+def probar_venta(cuotas: int) -> str:
+    """Manda una venta al código de la API."""
+    ...
+
+servidor.run()</pre>
+<pre class="abajo"># cliente: nuestro agente
+repo = MCPClient(lambda: stdio_client(
+    StdioServerParameters(command="python",
+                          args=["servidores/repo_api.py"])))
+agente = Agent(model=bedrock, tools=[repo])</pre>
+      <p class="tenue abajo" style="font-size:1rem">Un servidor MCP corre con tus permisos: usá los de fuentes en las que confíes.</p>
+    </div>
+  </div>
+  <p class="pie"><b>Taller</b> · paso 7</p>
+</section>
+
+<section data-pieza="10">
   <h2>Que no actúe solo</h2>
   <p class="problema"><b>Problema</b>El modelo se equivoca con la misma seguridad con la que acierta. Si puede mandar un mail o modificar un registro, un error llega a otra gente.</p>
   <div class="soluciones">
@@ -339,31 +402,15 @@ r.structured_output.prioridad   # "alta"</pre>
       <p class="como">El agente no tiene ninguna tool que modifique algo.</p></div>
     <div class="sol"><span class="tipo practica">Práctica</span>
       <div class="cab"><span class="nombre">Validar con código</span></div>
-      <p>Antes de mostrarle la propuesta a la persona, el código revisa lo que se puede revisar: que los datos existan, que las fechas cierren.</p></div>
+      <p>El código revisa lo que se puede revisar: que el cambio aplique, que el test nuevo falle sin el arreglo y que todos pasen con él.</p></div>
     <div class="sol"><span class="tipo aws">AWS</span>
       <div class="cab"><img src="img/bedrock.svg" alt=""><span class="nombre">Bedrock Guardrails</span></div>
       <p>Filtros que se aplican a lo que entra y sale del modelo: temas prohibidos, lenguaje ofensivo, datos personales.</p></div>
   </div>
-  <p class="pie"><b>Taller</b> · paso 6</p>
+  <p class="pie"><b>Taller</b> · paso 8</p>
 </section>
 
-<section data-pieza="9">
-  <h2>Una segunda opinión</h2>
-  <p class="problema"><b>Problema</b>Un agente no suele darse cuenta de sus propios errores.</p>
-  <div class="soluciones">
-    <div class="sol"><span class="tipo practica">Práctica</span>
-      <div class="cab"><span class="nombre">Un agente revisor</span></div>
-      <p>Otro agente, con otro prompt de sistema, lee el resultado y marca lo que no está respaldado.</p>
-      <p class="como">Si no le das tools, solo puede revisar coherencia: no detecta un número falso.</p></div>
-    <div class="sol"><span class="tipo strands">Strands</span>
-      <div class="cab"><span class="nombre">Agente como tool</span></div>
-      <p>Con <code>revisor.as_tool()</code>, un agente pasa a ser una tool de otro, que decide cuándo consultarlo.</p>
-      <p class="como">La alternativa es encadenarlos desde el código: primero uno, después el otro. Es más predecible.</p></div>
-  </div>
-  <p class="pie"><b>Taller</b> · paso 7</p>
-</section>
-
-<section data-pieza="10">
+<section data-pieza="11">
   <h2>Tareas que no entran en una conversación</h2>
   <p class="problema"><b>Problema</b>Revisar un repositorio de miles de archivos llena el contexto mucho antes de terminar.</p>
   <div class="soluciones">
@@ -374,7 +421,7 @@ r.structured_output.prioridad   # "alta"</pre>
     <div class="sol"><span class="tipo strands">Strands</span>
       <div class="cab"><span class="nombre">Subagentes</span></div>
       <p>El agente le encarga una parte a otro agente, que la investiga con su propio contexto y devuelve solo la conclusión.</p>
-      <p class="como">Conviene cuando cada parte lee mucho. Con datos chicos sale más caro, porque cada hijo paga su propio contexto.</p></div>
+      <p class="como">Conviene cuando cada parte lee mucho. En el taller costó cerca de un 50% más que el grafo, y el triple con una opción por defecto: medí antes de elegir.</p></div>
     <div class="sol"><span class="tipo strands">Strands</span>
       <div class="cab"><span class="nombre">Gestión de contexto</span></div>
       <p>Saca de la conversación lo viejo, lo guarda aparte y lo vuelve a traer si el agente lo necesita.</p></div>
@@ -382,10 +429,10 @@ r.structured_output.prioridad   # "alta"</pre>
 <pre class="abajo">agente = create_harness(model=bedrock, tools=[consultar_pedido], system_prompt="...",
                         builtin_tools=["subagent"],   # solo lo que hace falta
                         session=False, memory=False, skills=False)</pre>
-  <p class="pie"><b>Taller</b> · paso 8</p>
+  <p class="pie"><b>Taller</b> · paso 9</p>
 </section>
 
-<section data-pieza="11">
+<section data-pieza="12">
   <h2>Que lo use otra gente</h2>
   <p class="problema"><b>Problema</b>Un script en una computadora no le sirve al resto. El agente tiene que estar detrás de una API, con usuarios, permisos y monitoreo.</p>
   <div class="soluciones">
@@ -399,7 +446,7 @@ r.structured_output.prioridad   # "alta"</pre>
       <p class="como">Cobra la CPU solo mientras el agente procesa: la espera de la respuesta del modelo no se paga. Con Fargate o EC2 se paga todo el tiempo que la máquina está prendida.</p>
       <p class="como">El agente tiene que ser un servidor con <code>POST /invocations</code> y <code>GET /ping</code>. <code>BedrockAgentCoreApp</code> lo arma, y corre igual en tu máquina.</p></div>
   </div>
-  <p class="pie"><b>Taller</b> · pasos 9 y 10</p>
+  <p class="pie"><b>Taller</b> · pasos 10 y 11</p>
 </section>
 
 <!-- ============ Taller ============ -->
@@ -407,23 +454,25 @@ r.structured_output.prioridad   # "alta"</pre>
   <h2>El taller</h2>
   <div class="dos">
     <div>
-      <p>Vamos a construir un analista de operaciones de un adquirente, sumando una pieza por paso.</p>
-      <p>Comercial avisa que un comercio se quejó por rechazos, pero no sabe cuál. El agente tiene que encontrar si el problema es nuestro o del emisor, y proponer un ticket.</p>
-      <p class="tenue">Datos: 600 transacciones ficticias de noviembre, 10 comercios, 18 terminales y un problema escondido para encontrar.</p>
+      <p>Llega el reclamo <b>RC-2041</b>: Electro Hogar dice que desde el martes le rechazan casi todas las ventas en 12 cuotas.</p>
+      <p>El agente tiene a mano lo mismo que tendría una persona de soporte: el log de producción de noviembre, la lista de despliegues y el repo de la API (código, documento funcional e historial de git).</p>
+      <p>Paso a paso puede ver más y hacer más. Un agente <b>juez</b> le pone puntaje al informe en cada paso: impacto, inicio, causa, regla funcional, pruebas y fix.</p>
+      <p class="tenue">Todo es ficticio. Hay más de un problema escondido.</p>
     </div>
     <table>
-      <tr><th>Paso</th><th>Qué se agrega</th></tr>
-      <tr><td>0</td><td>Acceso a Bedrock</td></tr>
-      <tr><td>1</td><td>Primer agente y prompt de sistema</td></tr>
-      <tr><td>2</td><td>Una tool para buscar transacciones</td></tr>
-      <tr><td>3</td><td>Salida estructurada</td></tr>
-      <tr><td>4</td><td>Varias tools: encontrar el problema</td></tr>
-      <tr><td>5</td><td>Costo: caché y límites</td></tr>
-      <tr><td>6</td><td>Humano en el medio: aprobar un ticket</td></tr>
-      <tr><td>7</td><td>Un agente revisor</td></tr>
-      <tr><td>8</td><td>Harness con subagentes</td></tr>
-      <tr><td>9</td><td>API con streaming</td></tr>
-      <tr><td>10</td><td>Servidor de AgentCore, corriendo local</td></tr>
+      <tr><th>Paso</th><th>Qué se agrega</th><th>Puntaje</th></tr>
+      <tr><td>0</td><td>Acceso a Bedrock</td><td></td></tr>
+      <tr><td>1</td><td>Un agente que lee el reclamo</td><td class="num">0/8</td></tr>
+      <tr><td>2</td><td>Una tool para buscar en el log</td><td class="num">0/8</td></tr>
+      <tr><td>3</td><td>Contar con código y ver despliegues</td><td class="num">2/8</td></tr>
+      <tr><td>4</td><td>Leer el código y el historial de git</td><td class="num">5/8</td></tr>
+      <tr><td>5</td><td>Especialistas en paralelo y salida estructurada</td><td class="num">6/8</td></tr>
+      <tr><td>6</td><td>Caché y topes</td><td class="num">6/8</td></tr>
+      <tr><td>7</td><td>Tools por MCP, del equipo de la API</td><td class="num">8/8</td></tr>
+      <tr><td>8</td><td>Humano en el medio: aprobar el arreglo</td><td></td></tr>
+      <tr><td>9</td><td>Harness con subagentes</td><td class="num">7/8</td></tr>
+      <tr><td>10</td><td>API con streaming</td><td></td></tr>
+      <tr><td>11</td><td>Servidor de AgentCore, corriendo local</td><td></td></tr>
     </table>
   </div>
 </section>
@@ -448,15 +497,44 @@ pip install -r requirements.txt
 $env:AWS_BEARER_TOKEN_BEDROCK = "..."
 python pasos/00_entorno/verificar.py</pre></div>
   </div>
-  <p class="nota">Cada paso tiene un README con un ejercicio y la solución plegada. Los 11 pasos cuestan menos de US$ 0,30 por persona. Solo el modelo está en AWS.</p>
+  <p class="nota">Cada paso tiene un README con un ejercicio y la solución plegada. Los 11 pasos cuestan unos US$ 0,50 por persona. Solo el modelo está en AWS.</p>
+</section>
+
+
+<!-- ============ Repaso (al terminar) ============ -->
+<section data-pieza="13">
+  <h2>Lo que aprendimos</h2>
+  <div class="dos">
+    <table>
+      <tr><th>Paso</th><th>Idea</th></tr>
+      <tr><td>1</td><td>Un agente es modelo + instrucciones + tools + el ciclo. Pedile que no invente.</td></tr>
+      <tr><td>2 a 4</td><td>Tools chicas, de solo lectura y con buena docstring. Los números, que los calcule el código.</td></tr>
+      <tr><td>5</td><td>Dividir en especialistas mejora y abarata. Salida estructurada para otro programa.</td></tr>
+      <tr><td>6</td><td>Caché y topes antes de dejarlo correr solo.</td></tr>
+      <tr><td>7</td><td>MCP: las tools se publican una vez y las usa cualquier agente.</td></tr>
+      <tr><td>8</td><td>El agente propone, la persona decide, el código aplica y verifica.</td></tr>
+      <tr><td>9</td><td>Las piezas listas traen decisiones con costo: medí antes de elegir.</td></tr>
+      <tr><td>10 y 11</td><td>El mismo agente, con otro envoltorio: una API o AgentCore.</td></tr>
+    </table>
+    <div class="soluciones" style="grid-template-columns:1fr">
+      <div class="sol"><span class="tipo practica">Medir</span>
+        <div class="cab"><span class="nombre">De 0/8 a 8/8</span></div>
+        <p>Cada mejora la comprobamos con un juez, no a ojo. Cuesta menos de un centavo por informe.</p></div>
+      <div class="sol"><span class="tipo practica">Próximos pasos</span>
+        <p>Conectar las tools a datos reales, de solo lectura.</p>
+        <p>Publicarlas como servidor MCP para otros equipos.</p>
+        <p>Desplegar en AgentCore con Guardrails y alertas de gasto.</p></div>
+    </div>
+  </div>
 </section>
 
 <div id="barra"></div>
 <div id="nro"></div>
 <div id="legal">Íconos de servicios: AWS Architecture Icons</div>
 <script>
-  const PIEZAS = ["Modelo", "Acceso", "Instrucciones", "Datos propios", "Formato", "Varias consultas", "Costo",
-                  "Control", "Revisión", "Tareas grandes", "Producción"];
+  const PIEZAS = ["Modelo", "Acceso", "Instrucciones", "Datos propios", "Varias consultas",
+                  "Dividir el trabajo", "Formato", "Costo", "Tools compartidas", "Control", "Tareas grandes",
+                  "Producción"];
   const s = [...document.querySelectorAll("section")];
   s.forEach((x) => {
     const n = Number(x.dataset.pieza);

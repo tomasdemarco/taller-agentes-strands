@@ -9,8 +9,8 @@
   },
   "forwardPorts": [8000, 8080],
   "portsAttributes": {
-    "8000": { "label": "Paso 9: página web" },
-    "8080": { "label": "Paso 10: AgentCore local" }
+    "8000": { "label": "Paso 10: página web" },
+    "8080": { "label": "Paso 11: AgentCore local" }
   },
   "hostRequirements": { "cpus": 2 }
 }

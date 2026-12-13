@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Analista de reclamos</title>
+<style>
+  body { font-family: system-ui, sans-serif; max-width: 860px; margin: 32px auto; padding: 0 16px; color: #1d1d1f; }
+  textarea { width: 100%; height: 140px; font: .9rem/1.4 ui-monospace, monospace; padding: 8px; box-sizing: border-box; }
+  button { margin-top: 8px; padding: 8px 18px; font-size: 1rem; }
+  #herramientas { margin-top: 16px; font: .8rem ui-monospace, monospace; color: #666; }
+  #respuesta { white-space: pre-wrap; margin-top: 16px; line-height: 1.5; }
+  #pie { color: #666; margin-top: 12px; font-size: .9rem; }
+</style>
+</head>
+<body>
+<h1>Analista de reclamos</h1>
+<textarea id="reclamo" placeholder="Pegá el reclamo"></textarea>
+<button id="investigar">Investigar</button>
+<div id="herramientas"></div>
+<div id="respuesta"></div>
+<div id="pie"></div>
+<script>
+const $ = (id) => document.getElementById(id);
+fetch("/reclamo-de-ejemplo").then(r => r.json()).then(d => { $("reclamo").value = d.reclamo; });
+
+// EventSource solo hace GET: como mandamos el reclamo por POST, leemos el stream SSE a mano con fetch.
+$("investigar").onclick = async () => {
+  $("respuesta").textContent = ""; $("herramientas").textContent = ""; $("pie").textContent = "investigando…";
+  $("investigar").disabled = true;
+  try {
+    const r = await fetch("/investigar", {
+      method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ reclamo: $("reclamo").value }),
+    });
+    if (!r.ok) { $("pie").textContent = `error ${r.status}: ${await r.text()}`; return; }
+    const lector = r.body.getReader(), dec = new TextDecoder();
+    let buffer = "";
+    for (;;) {
+      const { value, done } = await lector.read();
+      if (done) break;
+      buffer += dec.decode(value, { stream: true });
+      let corte;
+      while ((corte = buffer.indexOf("\n\n")) >= 0) {
+        const bloque = buffer.slice(0, corte); buffer = buffer.slice(corte + 2);
+        const evento = (bloque.match(/^event: (.*)$/m) || [])[1];
+        const datos = JSON.parse((bloque.match(/^data: (.*)$/m) || [, "{}"])[1]);
+        mostrar(evento, datos);
+      }
+    }
+  } catch (e) {
+    $("pie").textContent = "se cortó la conexión: " + e;
+  } finally {
+    $("investigar").disabled = false;
+  }
+};
+
+function mostrar(evento, d) {
+  if (evento === "texto") $("respuesta").textContent += d.t;
+  if (evento === "herramienta") {
+    const div = document.createElement("div");
+    div.textContent = "→ " + d.nombre + " " + JSON.stringify(d.input);
+    $("herramientas").appendChild(div);
+  }
+  if (evento === "fin") $("pie").textContent = `${d.tokens.toLocaleString()} tokens · ≈ US$ ${d.usd.toFixed(4)}`;
+  if (evento === "error") $("pie").textContent = "error: " + d.mensaje;
+}
+</script>
+</body>
+</html>

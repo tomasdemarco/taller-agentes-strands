@@ -61,7 +61,10 @@ grafo.set_execution_timeout(240)   # NUEVO: la corrida completa no puede pasar d
 grafo.set_node_timeout(150)        # NUEVO: ningún agente puede pasar de 2 minutos y medio
 grafo.set_max_node_executions(4)   # NUEVO: cada agente corre una sola vez
 
-resultado = grafo.build()("Reclamo a investigar:\n\n" + caso.reclamo())
+try:
+    resultado = grafo.build()("Reclamo a investigar:\n\n" + caso.reclamo())
+except Exception as e:  # noqa: BLE001  # NUEVO: si un agente pasa su tope, el grafo corta con una excepción
+    sys.exit(f"La corrida se cortó: {e}")
 corrida.sumar(resultado)
 if resultado.status != Status.COMPLETED:  # NUEVO: si se cortó, decirlo en vez de mostrar un informe vacío
     sys.exit(f"La corrida se cortó por un tope ({resultado.status.value}). Fallaron: {resultado.failed_nodes}")

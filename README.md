@@ -1,8 +1,10 @@
 # Taller: agentes con Strands y Bedrock
 
-Paso a paso para construir un agente, desde una pregunta suelta hasta un agente con herramientas, aprobación humana, varios agentes, harness, una API y un servidor listo para AgentCore. El caso de uso es un analista de operaciones de un adquirente que investiga 600 transacciones ficticias de sus comercios: rechazos, terminales y liquidaciones.
+Paso a paso para construir un agente que atiende un reclamo real (ficticio) de un comercio, desde una pregunta suelta hasta un sistema con herramientas, varios agentes, MCP, aprobación humana, una API y un servidor listo para AgentCore.
 
-Todo corre en tu máquina o en un Codespace. Lo único que se usa de la nube es el modelo (Claude Haiku 4.5 en Amazon Bedrock). Correr los 11 pasos cuesta menos de US$ 0,30.
+**El caso:** llega el reclamo RC-2041. Electro Hogar dice que desde el martes le rechazan casi todas las ventas en 12 cuotas. Quien lo atiende tiene el log de producción de noviembre, la lista de despliegues y el repo de la API de autorizaciones (código, documento funcional e historial de git). Paso a paso, el agente va a poder ver más cosas y hacer más, y el informe va a mejorar: lo medimos con un juez en cada paso.
+
+Todo corre en tu máquina o en un Codespace. Lo único que se usa de la nube es el modelo (Claude Haiku 4.5 en Amazon Bedrock). Correr los 11 pasos cuesta unos US$ 0,50; con todos los ejercicios, alrededor de US$ 1,20.
 
 ## Qué hace falta
 
@@ -15,12 +17,14 @@ Las librerías que se instalan con `requirements.txt`:
 
 | Librería | Para qué |
 |---|---|
-| `strands-agents` | el SDK para armar agentes (pasos 1 a 10) |
-| `strands-harness` | el agente con piezas listas (paso 8) |
-| `bedrock-agentcore` | el servidor con el formato de AgentCore (paso 10) |
+| `strands-agents` | el SDK para armar agentes (todos los pasos) |
+| `mcp` | el servidor MCP del equipo de la API (paso 7) |
+| `strands-harness` | el agente con piezas listas (paso 9) |
+| `bedrock-agentcore` | el servidor con el formato de AgentCore (paso 11) |
 | `boto3` | el cliente de AWS que usa Strands para llamar a Bedrock |
-| `pydantic` | la salida estructurada (pasos 3 y 6) |
-| `fastapi`, `uvicorn` | la API web (paso 9) |
+| `pydantic` | la salida estructurada (pasos 5 en adelante) |
+| `fastapi`, `uvicorn` | la API web (paso 10) y la API del caso |
+| `pytest` | los tests de la API del caso (paso 8) |
 
 ## Opción A: en GitHub Codespaces
 
@@ -36,7 +40,7 @@ export AWS_BEARER_TOKEN_BEDROCK="<la key que te pasaron>"
 python pasos/00_entorno/verificar.py
 ```
 
-Los pasos 9 y 10 levantan un servidor: VS Code ofrece abrir el puerto (8000 u 8080) en el navegador.
+Los pasos 10 y 11 levantan un servidor: VS Code ofrece abrir el puerto (8000 u 8080) en el navegador.
 
 Al terminar, borrá el Codespace desde https://github.com/codespaces para no gastar horas.
 
@@ -76,31 +80,37 @@ Todos los comandos se corren desde la raíz del repo.
 
 ## Pasos
 
-| Paso | Tema | Qué se aprende |
-|---|---|---|
-| [0](pasos/00_entorno) | Entorno | credenciales y primera llamada a Bedrock |
-| [1](pasos/01_primer_agente) | Primer agente | `Agent`, prompt de sistema, costo de una llamada |
-| [2](pasos/02_herramienta) | Una herramienta | `@tool`, el ciclo del agente, la docstring como manual |
-| [3](pasos/03_salida_estructurada) | Salida estructurada | respuestas como objetos pydantic validados |
-| [4](pasos/04_varias_herramientas) | Varias herramientas | el agente arma su plan; cuándo inventa números |
-| [5](pasos/05_costo_y_contexto) | Costo y contexto | caché de prompt, límites, resumen de conversación |
-| [6](pasos/06_humano_en_el_medio) | Humano en el medio | el agente propone, una persona aprueba, el código escribe |
-| [7](pasos/07_dos_agentes) | Dos agentes | analista y revisor, en cadena o como herramienta |
-| [8](pasos/08_harness) | Harness | subagentes y gestión de contexto con `create_harness` |
-| [9](pasos/09_api) | API | FastAPI con streaming y una página web |
-| [10](pasos/10_agentcore) | AgentCore | el mismo agente con el formato de AgentCore Runtime, corriendo local |
+| Paso | Tema | Qué se aprende | Puntaje en las pruebas |
+|---|---|---|---|
+| [0](pasos/00_entorno) | Entorno | credenciales y primera llamada a Bedrock | |
+| [1](pasos/01_reclamo) | Un agente que lee el reclamo | `Agent`, prompt de sistema, por qué pedirle que no invente | 0/8 |
+| [2](pasos/02_buscar_en_el_log) | Busca en el log | `@tool`, el ciclo del agente, la docstring como manual | 0/8 |
+| [3](pasos/03_contar_y_despliegues) | Cuenta y ve despliegues | que el código cuente, no el modelo | 2/8 |
+| [4](pasos/04_codigo_y_funcional) | Lee el código y el git | herramientas de solo lectura acotadas | 5/8 |
+| [5](pasos/05_especialistas_en_paralelo) | Especialistas en paralelo | `GraphBuilder`, salida estructurada | 6/8 |
+| [6](pasos/06_cache_y_limites) | Caché y topes | caché de prompt, topes de tiempo y de ejecuciones | 6/8 |
+| [7](pasos/07_mcp) | MCP | un servidor MCP de otro equipo; el mismo servidor desde Kiro | 8/8 |
+| [8](pasos/08_humano_en_el_medio) | Humano en el medio | el agente propone, una persona aprueba, el código aplica y prueba | |
+| [9](pasos/09_harness) | Harness | subagentes con `create_harness`, y cuánto cuestan | 7/8 |
+| [10](pasos/10_api) | API | FastAPI con streaming y una página web | |
+| [11](pasos/11_agentcore) | AgentCore | el mismo agente con el formato de AgentCore Runtime, corriendo local | |
 
-Cada paso tiene un README con qué mirar y un ejercicio con la solución plegada.
+El puntaje sale de `herramientas/evaluar.py`: un agente "juez" que conoce la verdad del caso revisa 8 puntos del informe (impacto, inicio, causa, regla funcional, pruebas y fix). Cambia un poco entre corridas.
+
+Cada paso tiene un README con qué mirar y un ejercicio, con la solución plegada y lo que pasó al probarlo.
 
 ## Estructura
 
 ```
-comun/          modelo de Bedrock, acceso a datos y herramientas compartidas
-datos/          transacciones ficticias (generar.py las recrea igual, semilla 42)
-pasos/          un directorio por paso
-slides/         presentación del taller (abrir slides/index.html)
-infra/          acceso temporal a Bedrock para quien da el taller
-.devcontainer/  configuración del Codespace
+caso/                el reclamo, el log de producción y los despliegues (todo ficticio)
+api-autorizaciones/  la API del caso: código, tests, documento funcional y changelog
+comun/               modelo de Bedrock, acceso al caso, herramientas, informe y salida por terminal
+servidores/          el servidor MCP del equipo de la API (paso 7)
+pasos/               un directorio por paso
+herramientas/        el juez que pone puntaje a cada paso (para quien da el taller)
+slides/              presentación del taller (abrir slides/index.html)
+infra/               acceso temporal a Bedrock para quien da el taller
+.devcontainer/       configuración del Codespace
 ```
 
 ## Otros modelos
@@ -115,4 +125,4 @@ Los costos que muestran los ejemplos están calculados con precios de Haiku; con
 
 ## Datos
 
-Las transacciones son ficticias, generadas por [`datos/generar.py`](datos/generar.py). Tienen un patrón escondido para que los agentes lo encuentren. No hay datos reales de personas, tarjetas ni comercios.
+Todo es ficticio: el reclamo, el log (`caso/generar_log.py` lo recrea igual) y la API. No hay datos reales de personas, tarjetas ni comercios. Si querés resolver el caso sin spoilers, no mires `caso/generar_log.py` ni `herramientas/evaluar.py`.

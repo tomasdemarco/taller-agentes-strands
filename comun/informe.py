@@ -68,5 +68,6 @@ def a_secciones(inf: Informe) -> dict[str, str]:
         f"- Regla funcional: {d.regla_funcional}\n"
         + "".join(f"- Descartado: {x}\n" for x in d.descartado)
     )
-    return {"analisis": inf.analisis, "diagnostico": diagnostico, "pruebas_replicar": inf.pruebas_replicar,
-            "fix": inf.fix, "pruebas_ok": inf.pruebas_ok}
+    return {s: v.replace("\\n", "\n") for s, v in {  # a veces el modelo escapa los saltos de línea dentro del JSON
+        "analisis": inf.analisis, "diagnostico": diagnostico, "pruebas_replicar": inf.pruebas_replicar,
+        "fix": inf.fix, "pruebas_ok": inf.pruebas_ok}.items()}
