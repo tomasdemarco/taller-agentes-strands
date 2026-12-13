@@ -24,11 +24,13 @@ $vence = (Get-Date).ToUniversalTime().AddDays($Dias).ToString("yyyy-MM-ddTHH:mm:
 # Python con boto3 para crear la key (el AWS CLI todavía no acepta el vencimiento): el que se pase con -Python,
 # el del venv del repo o el que esté activo.
 function Resolver-Python([string] $Elegido) {
+    # En PowerShell 5, con ErrorActionPreference=Stop, lo que un programa escribe en stderr corta el script.
+    $ErrorActionPreference = "Continue"
     $venv = Join-Path (Split-Path $PSScriptRoot -Parent) ".venv\Scripts\python.exe"
     $candidatos = @($Elegido, $venv, "python", "py") | Where-Object { $_ }
     foreach ($c in $candidatos) {
         if (-not (Get-Command $c -ErrorAction SilentlyContinue)) { continue }
-        & $c -c "import boto3" 2>$null
+        $null = & $c -c "import boto3" 2>&1
         if ($LASTEXITCODE -eq 0) { return $c }
     }
     throw "No encontré un Python con boto3. Activá el venv del taller (pip install -r requirements.txt) o pasá -Python <ruta a python.exe>."
