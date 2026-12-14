@@ -28,4 +28,4 @@ Borra las keys y el stack. Conviene correrlo al terminar el taller aunque la key
 
 ## Costo esperado
 
-Cada participante gasta unos US$ 0,50 si corre los 11 pasos, y alrededor de US$ 1,20 si además hace todos los ejercicios (el más caro es el del paso 9, unos US$ 0,17). Con 20 personas, entre US$ 10 y 25. La alerta por defecto es de US$ 20 al mes: para un grupo grande, pasá `-PresupuestoUsd 40`.
+Cada participante gasta unos US$ 0,50 si corre los 11 pasos, y alrededor de US$ 1 si además hace todos los ejercicios. Con 20 personas, entre US$ 10 y 25. La alerta por defecto es de US$ 20 al mes: para un grupo grande, pasá `-PresupuestoUsd 40`.

@@ -4,7 +4,7 @@ Paso a paso para construir un agente que atiende un reclamo real (ficticio) de u
 
 **El caso:** llega el reclamo RC-2041. Electro Hogar dice que desde el martes le rechazan casi todas las ventas en 12 cuotas. Quien lo atiende tiene el log de producción de noviembre, la lista de despliegues y el repo de la API de autorizaciones (código, documento funcional e historial de git). Paso a paso, el agente va a poder ver más cosas y hacer más, y el informe va a mejorar: lo medimos con un juez en cada paso.
 
-Todo corre en tu máquina o en un Codespace. Lo único que se usa de la nube es el modelo (Claude Haiku 4.5 en Amazon Bedrock). Correr los 11 pasos cuesta unos US$ 0,50; con todos los ejercicios, alrededor de US$ 1,20.
+Todo corre en tu máquina o en un Codespace. Lo único que se usa de la nube es el modelo (Claude Haiku 4.5 en Amazon Bedrock). Correr los 11 pasos cuesta unos US$ 0,50; con todos los ejercicios, alrededor de US$ 1.
 
 ## Qué hace falta
 
@@ -91,7 +91,7 @@ Todos los comandos se corren desde la raíz del repo.
 | [6](pasos/06_cache_y_limites) | Caché y topes | caché de prompt, topes de tiempo y de ejecuciones | 6/8 |
 | [7](pasos/07_mcp) | MCP | un servidor MCP de otro equipo; sumarle una herramienta | 8/8 |
 | [8](pasos/08_humano_en_el_medio) | Humano en el medio | el agente propone, una persona aprueba, el código aplica y prueba | |
-| [9](pasos/09_harness) | Harness | subagentes con `create_harness`, y cuánto cuestan | 7/8 |
+| [9](pasos/09_harness) | Harness | subagentes con `create_harness`, y cuánto cuesta delegar | 7/8 |
 | [10](pasos/10_api) | API | FastAPI con streaming y una página web | |
 | [11](pasos/11_agentcore) | AgentCore | el mismo agente con el formato de AgentCore Runtime, corriendo local | |
 

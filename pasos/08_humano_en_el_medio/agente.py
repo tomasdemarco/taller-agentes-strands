@@ -20,7 +20,7 @@ sys.path.insert(0, str(RAIZ))
 from pydantic import BaseModel, Field  # noqa: E402
 from strands import Agent  # noqa: E402
 
-from comun import caso, mcp_repo, prompts  # noqa: E402
+from comun import caso, consola, mcp_repo, prompts  # noqa: E402
 from comun.modelo import modelo, resumen  # noqa: E402
 from comun.salida import FIN, GRIS, NEGRITA, mostrar_actividad  # noqa: E402
 
@@ -135,21 +135,21 @@ while True:
     despues = "\n".join("+ " + x.strip() for x in cambio.texto_nuevo.strip("\n").splitlines())
     print(f"{cambio.archivo}\n{antes}\n{despues}\n\n{cambio.test.strip()}")
 
-    opcion = input("\n[a]probar, [c]orregir, [o]mitir: ").strip(" \ufeff").lower()
-    if opcion.startswith("a"):
+    opcion = consola.elegir("\n[a]probar, [c]orregir, [o]mitir: ", "aco")
+    if opcion == "a":
         print()
         problemas = aplicar_y_probar(cambio)
         if not problemas:
             print(f"\n{NEGRITA}Listo:{FIN} el test replica el error y el arreglo lo resuelve sin romper nada.")
             break
         print("\n  Problemas: " + "; ".join(problemas))
-        if input("  ¿Se los paso al agente para que corrija? [s/n]: ").strip().lower().startswith("s"):
+        if consola.elegir("  ¿Se los paso al agente para que corrija? [s/n]: ", "sn") == "s":
             pedido = "Probé tu propuesta y encontré esto, corregila: " + "; ".join(problemas)
             continue
         break
-    if opcion.startswith("c"):
+    if opcion == "c":
         # La corrección vuelve al MISMO agente: conserva la conversación y ajusta la propuesta.
-        pedido = "Corregí la propuesta con esta indicación: " + input("¿Qué cambiarías? ")
+        pedido = "Corregí la propuesta con esta indicación: " + consola.texto("¿Qué cambiarías? ")
         continue
     print("Omitido, no se aplicó nada.")
     break
