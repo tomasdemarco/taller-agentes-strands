@@ -145,6 +145,30 @@
 </section>
 
 <section>
+  <h2>Por qué Python</h2>
+  <div class="dos">
+    <div class="soluciones" style="grid-template-columns:1fr">
+      <div class="sol"><span class="tipo practica">Por qué lo usamos</span>
+        <ul>
+          <li><b>Las piezas salen primero ahí.</b> Strands nació en Python, y harness, AgentCore y la mayoría de los ejemplos de AWS están primero en Python.</li>
+          <li><b>Poco código.</b> Un agente con una tool entra en diez líneas: sirve para probar una idea en minutos.</li>
+          <li><b>Pydantic.</b> Con una clase se define la forma de la respuesta y se valida sola.</li>
+          <li><b>La velocidad del lenguaje casi no pesa.</b> El tiempo de un agente se va esperando al modelo, no ejecutando nuestro código.</li>
+        </ul></div>
+    </div>
+    <div class="soluciones" style="grid-template-columns:1fr">
+      <div class="sol"><span class="tipo aws">No es obligatorio</span>
+        <ul>
+          <li>Strands también tiene SDK para <b>TypeScript</b> (1.0) y <b>Rust</b> (preview).</li>
+          <li>Bedrock se llama desde cualquier SDK de AWS, incluido <b>.NET</b>.</li>
+          <li>MCP tiene SDK oficial de <b>C#</b>: un equipo .NET puede publicar sus tools como servidor MCP y un agente en Python las usa (paso 7).</li>
+          <li>AgentCore corre cualquier contenedor que responda <code>/invocations</code> y <code>/ping</code>, en el lenguaje que sea.</li>
+        </ul></div>
+    </div>
+  </div>
+  <p class="nota">El lenguaje del agente lo elegís por el SDK. Las tools pueden quedar en el lenguaje de cada equipo.</p>
+</section>
+<section>
   <h2>Cuatro palabras que vamos a usar</h2>
   <div class="glosario">
     <div class="sol"><span class="nombre">Token</span><p>La unidad en la que el modelo lee y escribe. Una palabra son uno o dos tokens. Se paga por token.</p></div>
