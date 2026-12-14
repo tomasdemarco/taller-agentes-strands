@@ -89,7 +89,7 @@ Todos los comandos se corren desde la raíz del repo.
 | [4](pasos/04_codigo_y_funcional) | Lee el código y el git | herramientas de solo lectura acotadas | 5/8 |
 | [5](pasos/05_especialistas_en_paralelo) | Especialistas en paralelo | `GraphBuilder`, salida estructurada | 6/8 |
 | [6](pasos/06_cache_y_limites) | Caché y topes | caché de prompt, topes de tiempo y de ejecuciones | 6/8 |
-| [7](pasos/07_mcp) | MCP | un servidor MCP de otro equipo; el mismo servidor desde Kiro | 8/8 |
+| [7](pasos/07_mcp) | MCP | un servidor MCP de otro equipo; sumarle una herramienta | 8/8 |
 | [8](pasos/08_humano_en_el_medio) | Humano en el medio | el agente propone, una persona aprueba, el código aplica y prueba | |
 | [9](pasos/09_harness) | Harness | subagentes con `create_harness`, y cuánto cuestan | 7/8 |
 | [10](pasos/10_api) | API | FastAPI con streaming y una página web | |
