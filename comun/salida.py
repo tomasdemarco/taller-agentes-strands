@@ -55,14 +55,18 @@ class Corrida:
         segundos = time.time() - self.inicio
         usd = sum(costo(u) for u in self.usos)
         tokens = sum(u.get("totalTokens", 0) for u in self.usos)
+        leida = sum(u.get("cacheReadInputTokens", 0) for u in self.usos)
+        escrita = sum(u.get("cacheWriteInputTokens", 0) for u in self.usos)
         print(f"\n{NEGRITA}━━━ Informe del reclamo ━━━{FIN}")
         for s in SECCIONES:
             texto = informe.get(s, "").strip()
             print(f"\n{NEGRITA}{TITULOS[s]}{FIN}")
             print(f"{GRIS}pendiente{FIN}" if pendiente(texto) else texto)
-        print(f"\n{tokens:,} tokens · ≈ US$ {usd:.4f} · {segundos:.0f} s")
+        cache = f" (caché: leída {leida:,}, escrita {escrita:,})" if leida or escrita else ""
+        print(f"\n{tokens:,} tokens{cache} · ≈ US$ {usd:.4f} · {segundos:.0f} s")
         SALIDA.mkdir(exist_ok=True)
         (SALIDA / f"paso_{self.paso:02d}.json").write_text(json.dumps({
             "paso": self.paso, "titulo": self.titulo, "informe": informe,
-            "tokens": tokens, "usd": round(usd, 5), "segundos": round(segundos, 1),
+            "tokens": tokens, "cache_leida": leida, "cache_escrita": escrita, "usd": round(usd, 5),
+            "segundos": round(segundos, 1),
         }, ensure_ascii=False, indent=2), encoding="utf-8")
